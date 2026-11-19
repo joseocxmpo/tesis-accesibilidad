@@ -1,0 +1,6 @@
+.env
+*.key
+datos_participantes/
+*.aux
+*.log
+*.out
