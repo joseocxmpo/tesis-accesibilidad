@@ -48,14 +48,24 @@
 
 ## Quintal 2021
 - ¿Qué preguntó o qué quiso lograr?
+    Es posible proponer un modelo para la evalaución de capacidades de madurez en tema de usabilidad y accesibilidad centrado en procesos.
 - ¿Qué hizo y qué midió (método, participantes)?
+    Desarrolló MODECUA un modelo para la determinación de la capacidad de mejora de procesos centrados en la usabilidad y la accesibilidad
 - ¿Qué encontró?
+    Hay distintos modelos de madurez para el desarrollo de software, sin embargo hay muy pocos que incluyen o toman en cuenta usabilidad y accesibilidad.
 - ¿Qué límites reconoce?
+    MODECUA esta sujeto a una validación parcial, y la evaluación se hace de forma manual
 - ¿Qué me deja pensando o qué no entendí?
+    Porque hay poco peso en accesibilidad si de eso trata su investigación, comete de nuevo el error de apoyarse mas en la usabilidad, y porque solo se evaluo frente a una empresa
 
 ## Campoverde-Molina 2021
 - ¿Qué preguntó o qué quiso lograr?
+    Crear una prueba de modelo para hacer pruebas conitnuas de accesibilidad web
 - ¿Qué hizo y qué midió (método, participantes)?
+    Una revisión de literatura para despues hacer el diseño edl modelo siguiendo design science research
 - ¿Qué encontró?
+    Como lo aplicó a un solo sitio solo encontró problemas pero de ese sitio relacionados a la accesibilidad
 - ¿Qué límites reconoce?
+    No se probó de la mejor manera
 - ¿Qué me deja pensando o qué no entendí?
+    Porque tanta dependencia de herramientas automáticas
