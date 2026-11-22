@@ -43,7 +43,7 @@ Las siete bases fueron aprobadas verbalmente por las asesoras el 22/11/2026. Las
 6. Cadena de búsqueda por base, y fecha en que la probé
 ### Google Académico
 
-**Estado general:** Borrador pendiente de visto bueno de las asesoras.  
+**Estado general:** Cadenas aprobadas verbalmente por las asesoras el 22 de noviembre de 2026.  
 **Fecha de validación:** 22 de noviembre de 2026  
 **Nota técnica:** Google Académico ignora lo que excede ~350 caracteres, por lo que cada cadena se midió antes de usarse.
 
@@ -66,7 +66,7 @@ La cadena se evaluó con 15 fuentes de la Fase 1 (exploración): se agregó a A3
 
 Limitaciones: la prueba demuestra que los artículos cumplen la cadena, no su posición entre los ~11,700 resultados. Las fuentes de la Fase 1 se encontraron con búsquedas parecidas a A3, por lo que no es una validación independiente. Según la guía, miles de resultados indican una cadena amplia; se consultará a las asesoras si se acepta o se estrecha.
 
-**Estado:** Cadena probada. Pendiente de visto bueno de las asesoras.
+**Estado:** Cadena probada y aprobada verbalmente por las asesoras (22/11/2026).
 
 #### Versión A4 (inteligencia artificial, RQ4)
 
@@ -81,9 +81,9 @@ AND
 AND
 ("artificial intelligence" OR "generative AI" OR "large language model" OR LLM OR "machine learning" OR "AI-assisted")
 
-**Validación:** No validada con conjunto semilla, porque ninguna fuente de la Fase 1 trata inteligencia artificial. Pendiente: semillas recomendadas por las asesoras.
+**Validación:** No se validó con la semilla de la Fase 1, porque ninguna fuente de esa fase trata inteligencia artificial. Se validó de forma limitada con semillas de IA recomendadas por las asesoras (ver más abajo, en las bases de editorial). Pendiente en Google Académico: Fuglerud et al. (2024).
 
-**Estado:** Cadena probada. Pendiente de validación y visto bueno.
+**Estado:** Cadena probada y aprobada verbalmente por las asesoras (22/11/2026).
 
 #### Versión A5' (costos y beneficios, RQ5)
 
@@ -98,9 +98,9 @@ AND
 AND
 ("cost-benefit" OR "cost benefit" OR "return on investment" OR ROI OR "business value" OR "business case" OR "economic benefits" OR "cost of accessibility")
 
-**Validación:** No validada con conjunto semilla, porque ninguna fuente de la Fase 1 trata costos y beneficios. Pendiente: semillas recomendadas por las asesoras. La versión original A5 (~399 caracteres) fue truncada por Google Académico y no se utiliza.
+**Validación:** No validada con la semilla de la Fase 1, porque ninguna fuente de esa fase trata costos y beneficios. Pendiente: validar con las semillas de costos recomendadas por las asesoras (da Silveira et al., 2024; Eler y da Silveira, 2026), que no se publican en las bases de editorial. La versión original A5 (~399 caracteres) fue truncada por Google Académico y no se utiliza.
 
-**Estado:** Cadena probada. Pendiente de validación y visto bueno.
+**Estado:** Cadena probada y aprobada verbalmente por las asesoras (22/11/2026). Pendiente de validación con semillas.
 
 ### IEEE Xplore
 
@@ -118,7 +118,7 @@ AND
 
 **Resultados aproximados:** 178  
 **Validación:** recuperó Campoverde-Molina et al. (1 de 1 semilla de IEEE).  
-**Estado:** Probada. Pendiente de visto bueno.
+**Estado:** Probada. Aprobada verbalmente por las asesoras (22/11/2026).
 
 ### ACM Digital Library
 
@@ -136,7 +136,7 @@ AND
 **Resultados aproximados:** 1,456  
 **Validación:** recuperó 2 de 3 semillas de ACM entre los primeros 300 resultados (Bi et al., 2022 y Miranda y Araújo, 2022). Azenkot et al. (2021) no apareció en esos 300; no se revisó el resto.  
 **Nota:** el campo "All" incluye texto completo (≈ 1,625 resultados con la cadena de IEEE adaptada) y no es comparable con las demás bases.  
-**Estado:** Probada. Pendiente de visto bueno. El volumen es amplio; se consultará a las asesoras si se acepta.
+**Estado:** Probada. Aprobada verbalmente por las asesoras (22/11/2026). El volumen es amplio y se depura en el cribado.
 
 ### ScienceDirect
 
@@ -154,7 +154,7 @@ AND
 
 **Resultados aproximados:** 311  
 **Validación:** recuperó Paiva et al. (1 de 1 semilla de ScienceDirect).  
-**Estado:** Probada. Pendiente de visto bueno.
+**Estado:** Probada. Aprobada verbalmente por las asesoras (22/11/2026).
 
 ### SAGE Journals
 
@@ -170,7 +170,7 @@ AND
 
 **Resultados aproximados:** 93  
 **Validación:** sin semillas publicadas en SAGE.  
-**Estado:** Probada. Pendiente de visto bueno.
+**Estado:** Probada. Aprobada verbalmente por las asesoras (22/11/2026).
 
 ### Wiley Online Library
 
@@ -186,7 +186,7 @@ AND
 
 **Resultados aproximados:** 326  
 **Validación:** sin semillas publicadas en Wiley.  
-**Estado:** Probada. Pendiente de visto bueno.
+**Estado:** Probada. Aprobada verbalmente por las asesoras (22/11/2026).
 
 ### SpringerLink
 
@@ -203,7 +203,7 @@ Keywords: "software development" OR "software engineering" OR "software process"
 
 **Resultados aproximados:** 1,366  
 **Validación:** entre los primeros ~80 resultados aparecieron 2 de 3 semillas de Springer (Quintal y Macías, 2021; Silva et al., 2019). Teixeira et al. (2024) no apareció y no se confirmó si cumple la cadena. No se revisó el resto de los resultados.  
-**Estado:** Probada. Pendiente de visto bueno. Volumen amplio y con ruido; se consultará a las asesoras si se acepta.
+**Estado:** Probada. Aprobada verbalmente por las asesoras (22/11/2026). Volumen amplio y con ruido; se depura en el cribado.
 
 ### Cadenas A4 (IA) y A5' (costos y beneficios) en las bases de editorial
 
@@ -219,32 +219,38 @@ AND
 AND
 ("software development" OR "software engineering" OR agile)
 
-**A5' adaptada:**
+**A5' adaptada (ensanchada):**
 
 accessibility
 AND
-("cost-benefit" OR "return on investment" OR ROI OR "business case" OR "economic benefits")
+("cost-benefit" OR "return on investment" OR "business case" OR cost OR effort OR benefits)
 AND
 ("software development" OR "software engineering" OR agile)
 
-| Base | A4 (resultados) | A5' (resultados) |
+| Base | A4 (resultados) | A5' ensanchada (resultados) |
 |---|---|---|
-| IEEE Xplore | 303 | 3 |
-| ACM Digital Library | 245 | 4 |
-| ScienceDirect | 52 | 0 |
-| SAGE Journals | 6 | 0 |
-| Wiley Online Library | 33 | 2 |
-| SpringerLink | 303 | 88 |
+| IEEE Xplore | 303 | 280 |
+| ACM Digital Library | 245 | 385 |
+| ScienceDirect | 52 | 73 |
+| SAGE Journals | 6 | 33 |
+| Wiley Online Library | 33 | 125 |
+| SpringerLink | 303 | 1,015 (con ruido) |
 
-Ninguna se validó con semillas, porque aún no hay semillas de IA ni de costos y beneficios. A4 tiene volumen manejable. A5' es muy estrecha en cinco de las seis bases (menos de decenas de resultados); queda pendiente ensancharla, por ejemplo agregando términos como "cost", "effort" o "benefits", o apoyarse en la búsqueda en Google Académico.
+**Notas:** en ScienceDirect se omiten "effort" y "ROI" por el límite de 8 conectores por campo. En SAGE y Wiley se busca en el resumen. La A5' original (con "ROI" y "economic benefits") daba 0 a 4 resultados en cinco de las seis bases (Springer: 88), por lo que se ensanchó (Búsqueda 007). El término "cost" suelto y la derivación de palabras de Springer ("access") introducen ruido que se depura en el cribado.
+
+**Validación de A4:** dos semillas de IA recomendadas por las asesoras fueron recuperadas: He et al. (2025, GenA11y) en ACM y López-Gil y Pereira (2026) en ScienceDirect (Búsqueda 008). Fuglerud et al. (2024) no está en ninguna base de editorial; pendiente en Google Académico.
+
+**Validación de A5':** pendiente en Google Académico con las semillas de costos (da Silveira et al., 2024; Eler y da Silveira, 2026), que no se publican en las bases de editorial (Búsqueda 009).
 
 ### Nota general
 
 Las cadenas de las bases de editorial difieren de A3 de Google Académico: en campos de título y resumen, las frases del primer bloque ("web accessibility", "digital accessibility") resultan demasiado estrictas, por lo que se usa "accessibility" sola. Cada cadena se documenta por separado. El recall por base se evaluó con pocas semillas (1 a 3), por lo que es una prueba limitada.
 
+Las cadenas adaptadas por base (A3, A4 y A5') fueron aprobadas verbalmente por las asesoras el 22/11/2026. A5' se ensanchó y se probó en las seis bases de editorial (Búsqueda 007).
+
 7. Conjunto semilla (5 a 10 artículos)
 
-**Estado general:** Borrador pendiente de visto bueno de las asesoras.
+**Estado general:** Aprobado verbalmente por las asesoras el 22/11/2026 (las 10 semillas de la Fase 1 más las que ellas recomiendan).
 
 **Criterio de construcción:** artículos ya conocidos de la Fase 1 (exploración, registrados el 19 de noviembre de 2026). El conjunto no se construyó con resultados de las cadenas de búsqueda, para evitar circularidad. Se excluyó W3C WCAG 2.2 por ser un estándar y no un estudio; se tratará como literatura gris.
 
@@ -328,10 +334,15 @@ Las cadenas de las bases de editorial difieren de A3 de Google Académico: en ca
 - **Validación:** Recuperado mediante la cadena A3 en Google Académico (22/11/2026).
 - **Estado bibliográfico:** Registrado en la Fase 1. Datos del evento por completar.
 
+**Semillas complementarias (recomendadas por las asesoras, 22/11/2026):** no forman parte de las 10 semillas de la Fase 1; se usan solo para validar A4 y A5'.
+- **IA (validan A4):** He, Huq y Malek (2025), GenA11y, DOI 10.1145/3729371; López-Gil y Pereira (2026), DOI 10.1016/j.infsof.2026.108215; Fuglerud et al. (2024), DOI 10.3233/SHTI241041.
+- **Costos y beneficios (validan A5'):** da Silveira et al. (2024), IHC 2024; Eler y da Silveira (2026), DOI 10.5753/jbcs.2026.5744.
+- Sylyvonchyk (2025) se descartó porque no es un artículo científico. Se propone a Bai, Mork y Stray (2017) como reemplazo (pendiente de visto bueno).
+
 **Limitaciones:**
 - La prueba demuestra que los artículos cumplen A3, no su posición entre los ~11,700 resultados.
 - Las fuentes de la Fase 1 se encontraron con búsquedas parecidas a A3; no es una validación independiente.
-- La semilla no incluye literatura de inteligencia artificial ni de costos y beneficios, por lo que A4 y A5' no están validadas. Pendiente: semillas recomendadas por las asesoras.
+- La semilla de la Fase 1 no incluye literatura de IA ni de costos y beneficios. A4 se validó de forma limitada con 2 semillas complementarias; A5' sigue pendiente de validación (Búsquedas 008 y 009).
 - Agregar un bloque extra con AND a A3 casi no reduce los resultados (de ~11,700 a ~11,100 en una prueba del 22/11/2026). El estrechamiento se resolvió con las bases de editorial (título, resumen y palabras clave), con cadenas adaptadas por base (sección 6).
 
 **Artículos fuera de la semilla:** de las 15 fuentes de la Fase 1 quedaron fuera Cruz-Portilla et al. (2021), Miranda et al. (2024), Vinadé et al. (2025), Vinadé y Marczak (2024, preprint) y Vinadé et al. (2023), por no cumplir el criterio de selección. También se retiraron cinco artículos de la semilla anterior que no provenían de la Fase 1 (entre ellos Patel et al. 2020 y AlMeraj et al. 2024).
@@ -392,19 +403,19 @@ Cuando un artículo no proporcione información para un campo específico, se re
 La clasificación y las interpretaciones del investigador se mantendrán separadas de los datos explícitamente reportados por los autores.
 
 9. Cómo trato la literatura gris (registro aparte)
-La literatura gris no se incluirá en la búsqueda principal de la revisión. Sin embargo, podrá consultarse de manera complementaria para contextualizar o ampliar aspectos relevantes de la investigación. Las fuentes utilizadas se registrarán por separado de la literatura académica, con el fin de distinguir claramente ambos tipos de evidencia.
+- Literatura gris: se usa solo como contexto (por ejemplo, la norma WCAG 2.2). No se incluye en el conjunto de estudios ni en la síntesis. Aprobado por las asesoras el 22/11/2026.
 
 10. Quién revisa qué (yo, mis asesoras, un segundo revisor)
 - **Investigador:** realizará las búsquedas bibliográficas, aplicará los criterios de inclusión y exclusión, llevará a cabo la selección de estudios, extraerá la información y elaborará la síntesis de los resultados.
 - **Asesoras:** revisarán el protocolo metodológico, orientarán las decisiones relevantes durante la revisión y retroalimentarán la interpretación y los resultados obtenidos.
-- **Coasesora (segundo revisor):** participará en la revisión de una muestra de los estudios seleccionados para contrastar la aplicación de los criterios de inclusión y exclusión y la consistencia de la extracción de información.
+- Segundo revisor: la coasesora revisa de forma independiente el 20 % de los registros cribados por título y resumen. Los desacuerdos se resuelven por consenso; si persisten, deciden las asesoras. Aprobado el 22/11/2026.
 
 ---
 
 ## Pendientes de visto bueno de las asesoras (D03)
 
-Estado del protocolo al 22 de noviembre de 2026. Las asesoras aprobaron de forma verbal el alcance, el periodo, la semilla, las bases de datos y el tipo de revisión. Lo siguiente sigue pendiente:
+Estado del protocolo al 22 de noviembre de 2026. Las asesoras aprobaron de forma verbal el alcance, el periodo, la semilla, las bases de datos, el tipo de revisión y las cadenas adaptadas por base. Lo siguiente sigue pendiente:
 
-1. **Visto bueno de las cadenas por base** (A3, A4 y A5' adaptadas).
-2. **Semillas de IA y de costos y beneficios:** las asesoras recomendarán artículos para validar A4 y A5'.
-3. **Ensanchar A5'** en las bases de editorial, donde da de 0 a 4 resultados en cinco de seis bases.
+1. **Validar A5' en Google Académico** con las semillas de costos (da Silveira et al., 2024; Eler y da Silveira, 2026).
+2. **Decidir sobre Bai, Mork y Stray (2017)** como semilla de reemplazo de Sylyvonchyk (2025).
+3. **Probar a Fuglerud et al. (2024)** con A4 en Google Académico.

@@ -1,4 +1,3 @@
-
 # Registro de búsquedas
 
 ## Búsqueda 001 — Validación de cadena A3
@@ -66,7 +65,7 @@ La prueba demuestra que los artículos cumplen A3, no su posición entre los ~11
 
 ### Resultado
 
-A3 se mantiene como borrador pendiente de visto bueno de las asesoras.
+A3 fue aprobada verbalmente por las asesoras el 22 de noviembre de 2026 (junto con A4 y A5' adaptadas por base).
 
 ## Búsqueda 003 — Cadena A4 (inteligencia artificial)
 
@@ -159,7 +158,6 @@ Agregar un bloque extra con AND redujo los resultados de ≈ 11,700 a ≈ 11,100
 
 Cadenas probadas en las seis bases de editorial. El recall por base se evaluó con 1 a 3 semillas y con revisión parcial de resultados, por lo que es una prueba limitada.
 
-
 ## Búsqueda 006 — Cadenas A4 y A5' adaptadas a bases de editorial
 
 - **Fecha:** 22 de noviembre de 2026
@@ -178,4 +176,82 @@ Cadenas probadas en las seis bases de editorial. El recall por base se evaluó c
 
 ### Resultado
 
-Sin validación con semilla (pendientes semillas de IA y costos). A4 manejable. A5' muy estrecha en cinco bases; pendiente ensancharla.
+Sin validación con semilla (pendientes semillas de IA y costos). A4 manejable. A5' muy estrecha en cinco bases; se ensanchó en la Búsqueda 007.
+
+## Búsqueda 007 — A5' ensanchada en bases de editorial
+
+- **Fecha:** 22 de noviembre de 2026
+- **Tipo de búsqueda:** Prueba de ensanchamiento de la cadena
+- **Versión:** A5' ensanchada
+- **Filtros:** 2016–2026; título, resumen y palabras clave (SAGE y Wiley: resumen)
+
+### Cadena ejecutada
+
+accessibility AND ("cost-benefit" OR "return on investment" OR "business case" OR cost OR effort OR benefits) AND ("software development" OR "software engineering" OR agile)
+
+### Resultados
+
+| Base | A5' (Búsqueda 006) | A5' ensanchada |
+|---|---|---|
+| ScienceDirect | 0 | 73 |
+| Wiley Online Library | 2 | 125 |
+| SAGE Journals | 0 | 33 |
+| IEEE Xplore | 3 | 280 |
+| ACM Digital Library | 4 | 385 |
+| SpringerLink | 88 | 1,015 (con ruido) |
+
+### Ajustes respecto a versiones anteriores
+
+Se agregaron los términos "cost", "effort" y "benefits", y se quitaron "ROI" y "economic benefits". En ScienceDirect se omitió además "effort" por el límite de 8 conectores por campo. En ACM se usó el campo de título, resumen o palabras clave.
+
+### Observaciones
+
+El término "cost" suelto introduce ruido (por ejemplo, artículos sin relación con accesibilidad). Ese ruido se depura en el cribado. En SpringerLink el formulario avanzado sí aplicó el filtro de título (accessibility OR accessible), pero el buscador deriva las palabras y trae artículos ajenos con "access" (por ejemplo, redes de acceso de radio). Ese ruido se depura en el cribado.
+
+### Resultado
+
+A5' ensanchada es manejable en las seis bases (de 33 a 1,015 resultados; SpringerLink e IEEE/ACM con el mayor volumen y ruido). Pendiente: validarla con semillas de costos (ver Búsqueda 009).
+
+## Búsqueda 008 — Validación de A4 con semillas recomendadas
+
+- **Fecha:** 22 de noviembre de 2026
+- **Tipo de búsqueda:** Prueba de recuperación
+- **Versión:** A4 adaptada (título, resumen y palabras clave)
+- **Filtros:** 2016–2026
+
+### Cadena ejecutada
+
+accessibility AND ("artificial intelligence" OR "generative AI" OR "large language model" OR LLM OR "machine learning") AND ("software development" OR "software engineering" OR agile)
+
+### Validación del conjunto semilla
+
+- Semillas de IA aprobadas por las asesoras: 3 (He et al. 2025; López-Gil y Pereira 2026; Fuglerud et al. 2024)
+- Semillas recuperadas: 2 de 2 probadas
+- He et al. 2025 (GenA11y): recuperada en ACM (245 resultados).
+- López-Gil y Pereira 2026: recuperada en ScienceDirect (52 resultados).
+- Fuglerud et al. 2024: no se pudo probar en bases de editorial (IOS Press); pendiente en Google Académico.
+
+### Limitaciones
+
+Dos semillas y dos bases: es una prueba limitada. La prueba demuestra que los artículos cumplen la cadena, no su posición en el ranking.
+
+### Resultado
+
+A4 adaptada queda validada de forma limitada. Pendientes: Fuglerud en Google Académico y la validación de A5' con las semillas de costos aprobadas (da Silveira et al. 2024; Eler et al. 2026; Sylyvonchyk 2025).
+
+## Búsqueda 009 — Verificación de semillas de costos y beneficios
+
+- **Fecha:** 22 de noviembre de 2026
+- **Tipo de búsqueda:** Verificación de semillas para A5'
+- **Base de datos:** Google Académico (prueba interrumpida)
+
+### Semillas aprobadas por las asesoras
+
+- da Silveira et al. (2024), IHC 2024 (SBC OpenLib). No está en las bases de editorial.
+- Eler y da Silveira (2026), Journal of the Brazilian Computer Society, DOI 10.5753/jbcs.2026.5744. No está en las bases de editorial.
+- Sylyvonchyk (2025): no se encontró un artículo científico, solo una entrevista de prensa. Se descarta como semilla.
+
+### Resultado
+
+La prueba de recuperación en Google Académico se interrumpió porque apareció un CAPTCHA; no se intentó evadirlo. A5' queda sin validar con semillas. Pendiente: probar da Silveira (2024) y Eler y da Silveira (2026) en Google Académico, y proponer a las asesoras a Bai, Mork y Stray (2017) como semilla de reemplazo.
+
