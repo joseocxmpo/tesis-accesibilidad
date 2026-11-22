@@ -1,3 +1,23 @@
+## D01: Tipo de tesis
+Fecha: 2026-11-21
+Opciones consideradas: Aplicada, de desarrollo, de revisión, híbrida (desarrollo + validación acotada) y diagnóstico empírico.
+Evidencia (fuentes y notas): Mapa del campo generado durante la exploración de literatura sobre accesibilidad en el desarrollo de software. Se consideran los vacíos identificados, la posibilidad de generar una contribución práctica y la viabilidad de evaluarla.
+Consulta al asesor IA: 2026-11-21, ver D01 en registro/consultas_asesor_ia.md.
+Decisión: Tesis híbrida de desarrollo + validación acotada.
+Motivo: Combinar el desarrollo de una contribución práctica relacionada con la accesibilidad en el desarrollo de software con una validación de alcance limitado que permita evaluar su utilidad, funcionamiento o resultados.
+Visto bueno de: Pendiente
+Qué la haría reabrirse: Evidencia posterior de la revisión de literatura, restricciones del programa, inviabilidad del contexto de aplicación o recomendación fundamentada de las asesoras.
+
+## D02: Tipo de revisión
+Fecha: 2026-11-21
+Opciones consideradas: Narrativa, de alcance o mapeo (Scoping Review) y sistemática.
+Evidencia (fuentes y notas):  Literatura exploratoria recopilada sobre accesibilidad en el desarrollo de software, considerando la diversidad de temas, términos, enfoques y vacíos identificados durante la exploración.
+Consulta al asesor IA: NA
+Decisión: Narrativa
+Motivo: Se selecciona una revisión narrativa para analizar, comprender y relacionar la literatura existente sobre accesibilidad en el desarrollo de software, permitiendo integrar diferentes enfoques, identificar tendencias, discutir hallazgos y reconocer vacíos de investigación, con flexibilidad para profundizar en los aspectos relevantes para delimitar el tema de tesis.
+Visto bueno de: Pendiente
+Qué la haría reabrirse: Si el avance de la investigación evidencia que una revisión narrativa no permite responder adecuadamente a las necesidades de la tesis, que se requiere un proceso de búsqueda y selección más estructurado o que las asesoras recomiendan cambiar el tipo de revisión.
+
 ## D15 — Reglas de uso de inteligencia artificial
 
 **Estado:** Cerrada  
