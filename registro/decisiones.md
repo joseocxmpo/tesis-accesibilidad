@@ -18,6 +18,15 @@ Motivo: Se selecciona una revisión narrativa para analizar, comprender y relaci
 Visto bueno de: Pendiente
 Qué la haría reabrirse: Si el avance de la investigación evidencia que una revisión narrativa no permite responder adecuadamente a las necesidades de la tesis, que se requiere un proceso de búsqueda y selección más estructurado o que las asesoras recomiendan cambiar el tipo de revisión.
 
+## D03: Preguntas, criterios, bases de datos y cadena de búsqueda de la revisión de literatura
+Fecha: 2026-11-22
+Opciones consideradas: (A) mantener la revisión narrativa y agregar registro de selección en dos etapas; (B) reformular como revisión exploratoria o de mapeo, lo que reabriría D02; (C) cadena modular, con un núcleo (accesibilidad × desarrollo) más módulos para IA (RQ4) y costos y beneficios (RQ5); (D) reducir y justificar las bases de datos y sumar búsqueda por citas desde las semillas; (E) segundo revisor sobre una muestra de decisiones de inclusión y exclusión.
+Evidencia (fuentes y notas): protocolo.md; registro_busquedas.md (búsquedas 002 a 004); fuentes_exploracion.md (semilla de 10 artículos de la Fase 1); prueba de recuperación del 22/11/2026 (A3 recuperó 10/10 de las semillas, pero solo 4 de 10 aparecen entre los primeros 40 resultados); revisión crítica del protocolo.
+Consulta al asesor IA: 2026-11-22, ver D03 en registro/consultas_asesor_ia.md.
+Decisión: Adoptar el protocolo como borrador de trabajo, con las cadenas A3, A4 y A5' (probadas en Google Académico); semilla de 10 artículos de la Fase 1, que se complementará con artículos de IA y de costos y beneficios recomendados por las asesoras; alcance limitado a accesibilidad dentro del proceso de desarrollo; periodo 2016 a 2026; se mantienen las siete bases, con cadenas adaptadas por base (título, resumen y palabras clave) probadas el 22/11/2026 en las seis bases de editorial. Se mantiene revisión narrativa (D02). Pendiente: visto bueno de las cadenas por base, semillas de IA y de costos para validar A4 y A5', y ensanchar A5', que resultó muy estrecha (0 a 4 resultados) en cinco de las seis bases de editorial.Motivo: Documentar un protocolo reproducible y transparente en sus límites. La semilla se construyó con la Fase 1 y no con resultados de las propias cadenas, para evitar circularidad. Quedan declaradas como limitaciones la amplitud de las cadenas (miles de resultados), la falta de semilla para A4 y A5', y que solo se ha probado Google Académico.
+Visto bueno de: Asesoras, verbal, 22/11/2026 (sobre alcance, periodo, semilla, bases y tipo de revisión). Pendiente: visto bueno de las cadenas adaptadas por base.
+Qué la haría reabrirse: Que las asesoras pidan estrechar las cadenas, cambiar la semilla o el alcance, o que se reabra D02 por pasar a un proceso de búsqueda y selección más estructurado. También si se recomiendan semillas de IA o de costos que cambien A4 o A5', o si la prueba en las demás bases muestra que la cadena de Google Académico no es transferible.
+
 ## D15 — Reglas de uso de inteligencia artificial
 
 **Estado:** Cerrada  

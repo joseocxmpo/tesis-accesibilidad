@@ -150,3 +150,38 @@ Voy a leer primero los documentos del proyecto (mapa del campo, notas de lectura
 - ¿Cuántos meses y qué tamaño de trabajo son realistas?
 - ¿El interés en IA es parte del tema o solo una curiosidad de exploración?
 
+
+## D03 — Preguntas, criterios, bases de datos y cadena de búsqueda de la revisión de literatura
+
+**Fecha:** 22/11/2026
+**Herramienta:** ChatGPT (asesor IA) y Claude (verificación y pruebas en Google Académico)
+**Modelo:** ChatGPT: [completar versión exacta] · Claude: Claude Sonnet 5.5
+**Fase:** 2 — Protocolo de revisión de literatura
+**Estado:** Pendiente de discusión con asesoras
+
+### Prompt utilizado
+
+Resumen de lo consultado (los prompts completos están en los chats de cada herramienta):
+
+1. A Claude (como tercer asesor): revisión crítica de `protocolo.md` para D03. Se pidió identificar las decisiones metodológicas, proponer 3 a 5 alternativas con criterios, presentar los mejores argumentos en contra, indicar la evidencia faltante y los supuestos, evaluar si las preguntas de investigación se pueden responder y señalar inconsistencias, vacíos y sesgos, sin modificar el protocolo ni decidir por mí.
+2. A ChatGPT: se le comunicó la corrección de la semilla (artículos de la Fase 1 en lugar de artículos hallados con la propia cadena) y el resultado de la prueba de recuperación de A3 (10/10 con semilla de la Fase 1). Se le pidió, explícitamente, los 3 mejores argumentos en contra del enfoque, qué le parecía más débil y qué preguntas llevar a las asesoras.
+
+### Respuesta del asesor IA
+
+- **Claude:** identificó que el protocolo tenía rigor propio de una revisión sistemática dentro de una revisión narrativa; que la validación 7/7 era circular; que solo había cadena para una de siete bases; que RQ4 (IA) y RQ5 (costos) no podían responderse con la cadena y la semilla de entonces; y que faltaban criterios operativos y regla para literatura gris.
+- **ChatGPT:** señaló que la semilla de la Fase 1 tampoco es un benchmark independiente; que "miles de resultados" no es por sí solo criterio de rechazo y debe medirse la pertinencia; y que A4 y A5' necesitan una forma de validación propia. Propuso siete preguntas para las asesoras.
+
+### Verificación y correcciones
+
+- Conteos y recuperación en Google Académico verificados por mi cuenta (22/11/2026). Pruebas posteriores se detuvieron por CAPTCHA.
+- La semilla inicial incluía artículos propuestos por ChatGPT o hallados con la propia cadena. Se reemplazó por 10 artículos de la Fase 1.
+- El asesor IA tendió a coincidir con mis planteamientos; se le pidió el contraargumento de forma explícita.
+- Decisiones propias tomadas tras la consulta: semilla de 10 artículos; alcance solo de proceso de desarrollo (sin estudios educativos ni auditoría de sitios ya terminados); periodo 2016–2026 con justificación pendiente.
+
+### Preguntas para llevar a las asesoras
+
+1. ¿Sirven las 10 fuentes de la Fase 1 como semilla, o recomiendan otras?
+2. ¿Qué artículos de IA y de costos y beneficios recomiendan para validar A4 y A5'?
+3. ¿Son aceptables cadenas de miles de resultados en una revisión narrativa, o hay que estrechar?
+4. ¿Se acepta el alcance (solo proceso de desarrollo) y el periodo 2016–2026?
+5. ¿Con qué criterio se mantienen las siete bases y cómo se adaptan las cadenas?
