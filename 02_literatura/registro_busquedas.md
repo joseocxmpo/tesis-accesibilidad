@@ -255,7 +255,7 @@ A4 adaptada queda validada de forma limitada. Pendientes: Fuglerud en Google Aca
 
 La prueba de recuperación en Google Académico se interrumpió porque apareció un CAPTCHA; no se intentó evadirlo. A5' queda sin validar con semillas. Pendiente: probar da Silveira (2024) y Eler y da Silveira (2026) en Google Académico, y proponer a las asesoras a Bai, Mork y Stray (2017) como semilla de reemplazo.
 
-## Búsqueda 009 — Validación de A5' y A4 con semillas en Google Académico
+## Búsqueda 010 — Validación de A5' y A4 con semillas en Google Académico
 
 - **Fecha:** 22 de noviembre de 2026
 - **Base de datos:** Google Académico
