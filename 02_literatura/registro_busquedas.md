@@ -255,3 +255,31 @@ A4 adaptada queda validada de forma limitada. Pendientes: Fuglerud en Google Aca
 
 La prueba de recuperación en Google Académico se interrumpió porque apareció un CAPTCHA; no se intentó evadirlo. A5' queda sin validar con semillas. Pendiente: probar da Silveira (2024) y Eler y da Silveira (2026) en Google Académico, y proponer a las asesoras a Bai, Mork y Stray (2017) como semilla de reemplazo.
 
+## Búsqueda 009 — Validación de A5' y A4 con semillas en Google Académico
+
+- **Fecha:** 22 de noviembre de 2026
+- **Base de datos:** Google Académico
+- **Tipo de búsqueda:** Prueba de recuperación
+- **Versión:** A5' (bloques 1 y 2 de A3 y términos de costos, sin "economic benefits" ni "cost of accessibility" para caber bajo 350 caracteres) y A4
+- **Filtros:** 2016–2026
+
+### Cadena ejecutada
+
+Cadena A5' o A4 más una frase distintiva del título de cada artículo, en consultas separadas (todas de menos de 350 caracteres).
+
+### Validación del conjunto semilla
+
+- da Silveira et al. (2024), con A5': recuperada (primer resultado de 25).
+- Eler y da Silveira (2026), con A5': recuperada (1 resultado). En la consulta anterior también apareció, pero cita a da Silveira et al. (2024), por lo que se repitió con su propia frase de título.
+- Fuglerud et al. (2024), con A4: recuperada (tercer resultado de 10).
+- Cobertura: 3 de 3.
+- Sylyvonchyk (2025) se descartó: no es un artículo científico (solo se halló una entrevista de prensa).
+
+### Limitaciones
+
+La prueba demuestra que los artículos cumplen las cadenas, no su posición en el ranking. Son pocas semillas y las propuso el tesista (las asesoras las aprobaron).
+
+### Resultado
+
+A5' queda validada en Google Académico con 2 semillas y A4 queda validada con 3 semillas (2 en bases de editorial, Búsqueda 008, y 1 en Google Académico).
+

@@ -81,7 +81,7 @@ AND
 AND
 ("artificial intelligence" OR "generative AI" OR "large language model" OR LLM OR "machine learning" OR "AI-assisted")
 
-**Validación:** No se validó con la semilla de la Fase 1, porque ninguna fuente de esa fase trata inteligencia artificial. Se validó de forma limitada con semillas de IA recomendadas por las asesoras (ver más abajo, en las bases de editorial). Pendiente en Google Académico: Fuglerud et al. (2024).
+**Validación:** No se validó con la semilla de la Fase 1, porque ninguna fuente de esa fase trata inteligencia artificial. Se validó con tres semillas de IA recomendadas por las asesoras: He et al. (2025) en ACM, López-Gil y Pereira (2026) en ScienceDirect y Fuglerud et al. (2024) en Google Académico (Búsquedas 008 y 009).
 
 **Estado:** Cadena probada y aprobada verbalmente por las asesoras (22/11/2026).
 
@@ -98,7 +98,7 @@ AND
 AND
 ("cost-benefit" OR "cost benefit" OR "return on investment" OR ROI OR "business value" OR "business case" OR "economic benefits" OR "cost of accessibility")
 
-**Validación:** No validada con la semilla de la Fase 1, porque ninguna fuente de esa fase trata costos y beneficios. Pendiente: validar con las semillas de costos recomendadas por las asesoras (da Silveira et al., 2024; Eler y da Silveira, 2026), que no se publican en las bases de editorial. La versión original A5 (~399 caracteres) fue truncada por Google Académico y no se utiliza.
+**Validación:** No validada con la semilla de la Fase 1, porque ninguna fuente de esa fase trata costos y beneficios. Se validó con dos semillas de costos recomendadas por las asesoras: da Silveira et al. (2024) y Eler y da Silveira (2026) fueron recuperadas en Google Académico (Búsqueda 009). La versión original A5 (~399 caracteres) fue truncada por Google Académico y no se utiliza.
 
 **Estado:** Cadena probada y aprobada verbalmente por las asesoras (22/11/2026). Pendiente de validación con semillas.
 
@@ -412,10 +412,8 @@ La clasificación y las interpretaciones del investigador se mantendrán separad
 
 ---
 
-## Pendientes de visto bueno de las asesoras (D03)
+## Estado al cierre de la Fase 2 (D03)
 
-Estado del protocolo al 22 de noviembre de 2026. Las asesoras aprobaron de forma verbal el alcance, el periodo, la semilla, las bases de datos, el tipo de revisión y las cadenas adaptadas por base. Lo siguiente sigue pendiente:
+Estado del protocolo al 22 de noviembre de 2026. Las asesoras aprobaron de forma verbal el alcance, el periodo, la semilla, las bases de datos, el tipo de revisión, las cadenas adaptadas por base, la literatura gris y el segundo revisor. A4 y A5' se validaron con semillas recomendadas por las asesoras. Fase 2 cerrada.
 
-1. **Validar A5' en Google Académico** con las semillas de costos (da Silveira et al., 2024; Eler y da Silveira, 2026).
-2. **Decidir sobre Bai, Mork y Stray (2017)** como semilla de reemplazo de Sylyvonchyk (2025).
-3. **Probar a Fuglerud et al. (2024)** con A4 en Google Académico.
+Opcional: proponer a las asesoras a Bai, Mork y Stray (2017) como semilla adicional de costos.
