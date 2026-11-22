@@ -283,3 +283,26 @@ La prueba demuestra que los artículos cumplen las cadenas, no su posición en e
 
 A5' queda validada en Google Académico con 2 semillas y A4 queda validada con 3 semillas (2 en bases de editorial, Búsqueda 008, y 1 en Google Académico).
 
+## Búsqueda 011 — Prueba de estrechamiento de cadenas en bases de editorial
+
+- **Fecha:** 22 de noviembre de 2026
+- **Tipo de búsqueda:** Prueba de estrechamiento
+- **Filtros:** 2016–2026
+
+### Resultados
+
+| Base | Cadena | Campo | Resultados |
+|---|---|---|---|
+| ScienceDirect | Frases completas (digital/web/software accessibility, accessible software) AND términos de desarrollo | título, resumen y palabras clave | 15 |
+| Wiley | Misma cadena | resumen | 3 |
+| ScienceDirect | "accessibility" en el título AND términos de desarrollo | título; título, resumen y palabras clave | 18 (incluye a Paiva et al., 2021) |
+| ScienceDirect | accessibility AND Scrum | título, resumen y palabras clave | 5 |
+| ACM | "accessibility" o "accessible" en el título AND términos de desarrollo (con "development process" y Scrum) | título, resumen y palabras clave | 1,424 |
+
+### Limitaciones
+
+No se comprobó la recuperación de las semillas de ACM (Bi et al., Azenkot et al., Miranda y Araújo) con esta cadena: solo se revisó la primera página de resultados.
+
+### Resultado
+
+Estrechar no redujo el volumen en ACM (1,424 frente a 1,456 con "accessibility" sola) y las frases completas pierden semillas. Se mantienen las cadenas validadas en las seis bases y el cribado lo hace el pipeline.

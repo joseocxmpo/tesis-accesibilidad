@@ -36,11 +36,15 @@ La búsqueda de literatura se realizará en las siguientes fuentes académicas:
 - SAGE Journals
 - SpringerLink
 - Wiley Online Library
-- Google Scholar (Google Académico)
+- Google Scholar (Google Académico), solo como apoyo (no forma parte de la búsqueda formal)
 
-Las siete bases fueron aprobadas verbalmente por las asesoras el 22/11/2026. Las cadenas adaptadas a cada base se documentan en la sección 6.
+Las siete bases fueron aprobadas verbalmente por las asesoras el 22/11/2026. Ese mismo día las asesoras decidieron que Google Académico se use solo como apoyo (validar semillas y buscar artículos puntuales), por su volumen (≈ 11,700 resultados con A3), su búsqueda en texto completo, su orden no reproducible y la falta de exportación masiva. La búsqueda formal se hace en las seis bases de editorial. Las cadenas adaptadas a cada base se documentan en la sección 6.
 
 6. Cadena de búsqueda por base, y fecha en que la probé
+### Decisión sobre el volumen (22/11/2026)
+
+Las cadenas de las bases de editorial dan volúmenes altos (por ejemplo, ACM ≈ 1,456 y SpringerLink ≈ 1,366 con A3). Se probó estrecharlas: las frases completas ("web accessibility", etc.) dieron casi nada (ScienceDirect 15, Wiley 3) y perdían semillas; exigir "accessibility" en el título bajó ScienceDirect a 18, pero en ACM casi no redujo el volumen (1,424). Por eso las asesoras aprobaron **mantener las cadenas validadas de esta sección**, sin tope de registros por base, y que el cribado por título y resumen lo haga el pipeline de la Ruta 2 del taller. El tesista revisa todos los registros marcados "unsure" y una muestra de los "exclude". Google Académico se usa solo como apoyo. Ver Búsqueda 011 en `registro_busquedas.md`.
+
 ### Google Académico
 
 **Estado general:** Cadenas aprobadas verbalmente por las asesoras el 22 de noviembre de 2026.  
@@ -343,7 +347,8 @@ Las cadenas adaptadas por base (A3, A4 y A5') fueron aprobadas verbalmente por l
 - La prueba demuestra que los artículos cumplen A3, no su posición entre los ~11,700 resultados.
 - Las fuentes de la Fase 1 se encontraron con búsquedas parecidas a A3; no es una validación independiente.
 - La semilla de la Fase 1 no incluye literatura de IA ni de costos y beneficios. A4 se validó de forma limitada con 2 semillas complementarias; A5' sigue pendiente de validación (Búsquedas 008 y 009).
-- Agregar un bloque extra con AND a A3 casi no reduce los resultados (de ~11,700 a ~11,100 en una prueba del 22/11/2026). El estrechamiento se resolvió con las bases de editorial (título, resumen y palabras clave), con cadenas adaptadas por base (sección 6).
+- Dos semillas de la Fase 1 no están en ninguna de las seis bases de editorial (Mäkipää et al., 2022, en AIS; Fernández-Castillo et al., 2024, en una revista de la Universidad de Medellín). La búsqueda formal no las recuperaría; solo se hallan con Google Académico (apoyo).
+- Agregar un bloque extra con AND a A3 casi no reduce los resultados (de ~11,700 a ~11,100 en una prueba del 22/11/2026). Por eso la búsqueda formal se hace en las bases de editorial, con cadenas adaptadas por base (sección 6), y Google Académico queda como apoyo.
 
 **Artículos fuera de la semilla:** de las 15 fuentes de la Fase 1 quedaron fuera Cruz-Portilla et al. (2021), Miranda et al. (2024), Vinadé et al. (2025), Vinadé y Marczak (2024, preprint) y Vinadé et al. (2023), por no cumplir el criterio de selección. También se retiraron cinco artículos de la semilla anterior que no provenían de la Fase 1 (entre ellos Patel et al. 2020 y AlMeraj et al. 2024).
 
@@ -407,6 +412,7 @@ La clasificación y las interpretaciones del investigador se mantendrán separad
 
 10. Quién revisa qué (yo, mis asesoras, un segundo revisor)
 - **Investigador:** realizará las búsquedas bibliográficas, aplicará los criterios de inclusión y exclusión, llevará a cabo la selección de estudios, extraerá la información y elaborará la síntesis de los resultados.
+- **Cribado por título y resumen:** se apoya en el pipeline de la Ruta 2 del taller (primero una corrida de prueba con 10 a 15 registros para revisar el costo). El investigador revisa todos los registros marcados "unsure" y una muestra de los "exclude".
 - **Asesoras:** revisarán el protocolo metodológico, orientarán las decisiones relevantes durante la revisión y retroalimentarán la interpretación y los resultados obtenidos.
 - Segundo revisor: la coasesora revisa de forma independiente el 20 % de los registros cribados por título y resumen. Los desacuerdos se resuelven por consenso; si persisten, deciden las asesoras. Aprobado el 22/11/2026.
 
@@ -414,6 +420,6 @@ La clasificación y las interpretaciones del investigador se mantendrán separad
 
 ## Estado al cierre de la Fase 2 (D03)
 
-Estado del protocolo al 22 de noviembre de 2026. Las asesoras aprobaron de forma verbal el alcance, el periodo, la semilla, las bases de datos, el tipo de revisión, las cadenas adaptadas por base, la literatura gris y el segundo revisor. A4 y A5' se validaron con semillas recomendadas por las asesoras. Fase 2 cerrada.
+Estado del protocolo al 22 de noviembre de 2026. Las asesoras aprobaron de forma verbal el alcance, el periodo, la semilla, las bases de datos, el tipo de revisión, las cadenas, la literatura gris y el segundo revisor. También decidieron usar Google Académico solo como apoyo, mantener las cadenas validadas sin tope por base y cribar con el pipeline (sección 6). A4 y A5' se validaron con semillas recomendadas por las asesoras. Fase 2 cerrada.
 
-Opcional: proponer a las asesoras a Bai, Mork y Stray (2017) como semilla adicional de costos.
+Al inicio de la Fase 3: registrar el conteo de cada cadena en cada base el día de la búsqueda formal y correr el pipeline primero con 10 a 15 artículos para revisar el costo.
