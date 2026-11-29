@@ -1,0 +1,598 @@
+% Capítulo 3. Metodología
+% Borrador del redactor, 2026-11-29. Fuentes: marco/marco_v0.1.md, marco/roles/, marco/agentes/diseno_agentes_v0.1.md,
+% propuestas_skills/ (verificacion-accesibilidad, registro-piloto, dod-retro-accesible), investigacion/fichas/, registro/decisiones.md (D03, D15).
+%
+% ESQUEMA (skill redactar-seccion)
+% 1. Propuesta del marco: aporte y límites (marco v0.1, tipos de respaldo) -> fichas schwaber-2020, ortiz-2024; matriz_cobertura.
+%    Cinco partes y 19 prácticas con su respaldo -> schwaber-2020, ortiz-2024, fuglerud-2024, nacheva (bib); huecos como [FUENTE PENDIENTE].
+%    DoD accesible -> schwaber-2020 p. 12, ortiz-2024 p. 356. Herramienta (3 agentes, flujo, página web) -> diseno_agentes_v0.1, fuglerud-2024.
+%    Configuración mínima y costo de adopción -> registro-piloto; sin ficha que cuantifique costos.
+% 2. Población, muestra y contexto: criterios de inclusión, >= 2 equipos, 4 a 6 sprints, contingencia (propuesta); sin datos inventados.
+% 3. Instrumentos: axe-core y pa11y (comandos verificados), auditoría manual, métricas (Ortiz Tabla 1), cualitativos, herramienta (SUS), costo-beneficio (cuarta pregunta específica; RQ5 del protocolo de revisión).
+% 4. Validez, confiabilidad y ética: amenazas y mitigaciones; ética con D15; personas con discapacidad no son participantes.
+%
+% AJUSTES AL ESQUELETO (avisados al jefe): se agregan las subsecciones "Prácticas del marco" y "Herramienta de apoyo: agentes por rol y página web"
+% dentro de la propuesta del marco; "Evaluación de usabilidad de la plataforma" pasa a "Evaluación de la herramienta".
+% Convención: \pendiente{...} = dato o decisión por completar por la autora; [FUENTE PENDIENTE: ...] = falta respaldo bibliográfico.
+
+\chapter{Metodología}
+\label{cap:metodologia}
+
+\section{Enfoque, tipo y diseño de la investigación}
+%TODO: pendiente de fichas DSR (la autora agregará los PDFs)
+\subsection{Enfoque de la investigación}
+%TODO: pendiente de fichas DSR (la autora agregará los PDFs)
+\subsection{Tipo de investigación}
+%TODO: pendiente de fichas DSR (la autora agregará los PDFs)
+\subsection{Diseño de la investigación}
+%TODO: pendiente de fichas DSR (la autora agregará los PDFs)
+
+\section{Fases metodológicas del estudio}
+%TODO: pendiente de fichas DSR (la autora agregará los PDFs)
+
+\section{Propuesta del marco metodológico de accesibilidad para Scrum}
+
+Esta sección describe el marco en su versión 0.1 y la herramienta que lo acompaña. Cada práctica indica qué parte de su contenido tiene respaldo en la literatura revisada y qué parte es diseño de esta tesis. \pendiente{Las decisiones sobre qué prácticas entran a la versión siguiente del marco, el conjunto de criterios WCAG del piloto y los responsables de la DoD están pendientes de la autora.}
+
+\subsection{Delimitación del aporte}
+\label{sec:delimitacion}
+
+El aporte de la tesis es un marco metodológico y una herramienta de apoyo, no un nuevo método ágil ni un modelo de madurez. El marco integra prácticas de accesibilidad dentro de los eventos, artefactos y roles que define la Scrum Guide 2020 \parencite{schwaber2020}. La herramienta consta de tres agentes con skills para Claude Code, uno por rol, y una página web que presenta el marco.
+
+El marco no modifica Scrum. La Scrum Guide declara que el marco es inmutable y que implementar solo partes de él no produce Scrum \parencite[p.~13]{schwaber2020}. Por ello, el marco no crea roles ni eventos: sus listas de verificación y registros son apoyos que se usan dentro de eventos existentes. Los registros viven en Jira como campos, etiquetas o enlaces que llena el equipo; el marco no exige sincronización automática con Jira.
+
+La evidencia disponible limita lo que puede afirmarse. La matriz de cobertura de las fichas muestra que ninguna fuente revisada liga una práctica de accesibilidad con un evento, artefacto o rol de Scrum, salvo la etapa de verificación en la Definition of Done del plan de \textcite[p.~356]{ortiz2024}. Ese plan es una propuesta no aplicada en la práctica \parencite[p.~355]{ortiz2024}. Ninguna ficha mide el efecto de una práctica sobre la conformidad WCAG en un equipo Scrum. Por tanto, la ubicación de las prácticas en Scrum es, en su mayor parte, una propuesta de diseño que el piloto pondrá a prueba.
+
+Para no presentar diseño como evidencia, cada práctica lleva uno de cuatro tipos de respaldo:
+\begin{itemize}
+  \item \textbf{Tipo (a).} Una ficha respalda el contenido de accesibilidad y el lugar o responsable en Scrum.
+  \item \textbf{Mixta.} El contenido tiene ficha, pero el lugar o el responsable en Scrum son diseño, o el contenido resulta de combinar dos fichas (inferencia señalada).
+  \item \textbf{Tipo (b), hueco de evidencia.} Falta una fuente; se indica cuál se necesita.
+  \item \textbf{Tipo (c), propuesta de diseño.} No hay respaldo en las fuentes revisadas.
+\end{itemize}
+
+La literatura gris, en particular la tesis de maestría de \textcite{roll2025}, se usa solo como contexto y no cuenta como respaldo de ninguna práctica. Quedan fuera del alcance SAFe y Kanban, el desarrollo móvil, la sincronización total con Jira, un modelo de madurez propio y la participación de personas con discapacidad como sujetos de estudio.
+
+La conformidad con WCAG 2.2 nivel AA \parencite{w3cwai2023} la determinan herramientas automatizadas y auditoría manual humana. Ningún agente de inteligencia artificial decide si un elemento es conforme; los agentes proponen borradores y listas, y el rol humano decide.
+
+\subsection{Arquitectura del marco}
+
+El marco tiene cinco partes: componentes, puntos de inserción, responsabilidades, criterios de verificación y mecanismo de mejora. Los componentes son los artefactos que el equipo usa; los puntos de inserción dicen dónde se usan; las responsabilidades dicen quién; los criterios de verificación dicen contra qué se verifica; y el mecanismo de mejora ajusta lo anterior en cada Retrospectiva.
+
+\subsubsection{Parte 1. Componentes}
+
+La Tabla~\ref{tab:componentes} lista los siete componentes. El componente C7 es opcional y es un instrumento de la investigación, no una práctica de Scrum.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{3.4cm}}
+\caption{Componentes del marco}\label{tab:componentes}\\
+\toprule
+ID & Componente & Contenido mínimo & Prácticas que lo usan \\
+\midrule
+\endfirsthead
+\caption[]{Componentes del marco (continuación)}\\
+\toprule
+ID & Componente & Contenido mínimo & Prácticas que lo usan \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C1 & DoD accesible & Ítems de accesibilidad añadidos a la Definition of Done del equipo (véase la sección~\ref{sec:dod}) & P13, P14, P16 \\
+C2 & Plantilla de historia con criterios POUR & Rol, acción y beneficio; línea de necesidad de accesibilidad; criterios de aceptación agrupados en Perceptible, Operable, Comprensible y Robusto, cada uno con su criterio WCAG & P01, P02 \\
+C3 & Listas de verificación por evento & Una lista corta para Planning, Daily, Review y Retrospectiva & P04, P10, P15, P16, P17, P18 \\
+C4 & Registro de verificación por ítem & Herramienta y fecha, criterios WCAG revisados, resultado, revisor humano, y si la propuesta de IA fue aceptada, modificada o rechazada & P07, P08, P11, P12, P14 \\
+C5 & Etiqueta de Jira \enquote{accesibilidad} & Marca hallazgos, ítems y tareas; permite filtrar y calcular indicadores & P03, P10, P17 \\
+C6 & Regla \enquote{el agente propone, el rol decide} & Los agentes redactan; una persona aprueba; la conformidad no la decide un agente & P11 y los tres agentes \\
+C7 & Línea base de diagnóstico (opcional) & Una medición inicial y otra final con herramienta automatizada sobre una muestra, más revisión manual & Instrumento de la investigación \\
+\end{longtable}
+}
+
+La plantilla C2 tiene la forma siguiente. Los criterios WCAG se eligen de la Parte 4.
+\begin{quote}
+\emph{Como} [rol], \emph{quiero} [acción], \emph{para} [beneficio].\\
+Necesidad de accesibilidad: [barreras posibles de usuarios finales con discapacidad en este ítem].\\
+Criterios de aceptación de accesibilidad (WCAG 2.2 AA): Perceptible, Operable, Comprensible y Robusto, cada uno con un criterio verificable y el número del criterio WCAG.
+\end{quote}
+
+Las listas de verificación C3 son cortas. En la Planning preguntan si el ítem trae criterios de aceptación de accesibilidad, si hay tareas de verificación en el Sprint Backlog y si el diseño trae anotaciones. En el Daily preguntan si hay ítems con hallazgo abierto que bloquean el avance. En el Review preguntan si cada ítem a presentar tiene la evidencia de la DoD. En la Retrospectiva preguntan si se revisaron los indicadores y la acción anterior, y si hay una acción nueva con dueño.
+
+El componente C7 se apoya en dos antecedentes de contexto. \textcite{nacheva2024} usa Google Lighthouse sobre cinco sitios y aclara que la representatividad estadística no se alcanza, de modo que su prueba solo ilustra el enfoque \parencite[p.~233]{nacheva2024}. \textcite[p.~355]{ortiz2024} midieron el nivel de madurez con el W3C Accessibility Maturity Model \parencite{w3c2024}, Dimensión 4. Ninguno es un método validado; en esta tesis el modelo de madurez del W3C solo podría servir como instrumento de diagnóstico, nunca como modelo propio.
+
+\subsubsection{Parte 2. Puntos de inserción}
+
+La Tabla~\ref{tab:insercion} ubica cada elemento de Scrum, con la frase de la Scrum Guide que lo define, y las prácticas que se insertan en él. Las definiciones provienen solo de la Scrum Guide; esa fuente no trata accesibilidad, de modo que no respalda el contenido de las prácticas.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{9cm}>{\raggedright\arraybackslash}p{3.5cm}}
+\caption{Puntos de inserción de las prácticas en Scrum}\label{tab:insercion}\\
+\toprule
+Elemento de Scrum & Definición según la Scrum Guide 2020 (paráfrasis) & Prácticas \\
+\midrule
+\endfirsthead
+\caption[]{Puntos de inserción (continuación)}\\
+\toprule
+Elemento de Scrum & Definición según la Scrum Guide 2020 (paráfrasis) & Prácticas \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sprint Planning & Inicia el Sprint al establecer el trabajo que se realizará \parencite[p.~8]{schwaber2020} & P04, P19 \\
+Daily Scrum & Inspecciona el avance hacia la Sprint Goal y adapta el Sprint Backlog según se necesite \parencite[p.~9]{schwaber2020} & P10 \\
+Sprint Review & Inspecciona el resultado del Sprint y determina adaptaciones futuras \parencite[p.~9]{schwaber2020} & P16 \\
+Retrospectiva & Planea formas de aumentar la calidad y la efectividad; el equipo inspecciona cómo fue el Sprint, incluida su Definition of Done \parencite[p.~10]{schwaber2020} & P17, P18 \\
+Product Backlog & Lista emergente y ordenada de lo que se necesita para mejorar el producto; el refinamiento detalla sus ítems \parencite[p.~10]{schwaber2020} & P01, P02, P03 \\
+Sprint Backlog & Sprint Goal, ítems seleccionados y un plan accionable para entregar el Incremento \parencite[p.~11]{schwaber2020} & P05, P06, P07, P08, P11 \\
+Incremento & Cada Incremento se suma a los anteriores y se verifica a fondo \parencite[p.~11]{schwaber2020} & P09, P12 \\
+Definition of Done & Descripción formal del estado del Incremento cuando cumple las medidas de calidad requeridas para el producto \parencite[p.~12]{schwaber2020} & P13, P14 \\
+Todos los eventos (apoyo) & No aplica & P15 \\
+\end{longtable}
+}
+
+El Sprint como contenedor no recibe prácticas propias. La matriz de cobertura deja vacías las filas de Sprint Planning, Daily Scrum, Sprint Review, Retrospectiva, Product Backlog, Sprint Backlog e Incremento: ninguna ficha de accesibilidad las trata. La única fila con ficha de accesibilidad es la Definition of Done \parencite{ortiz2024}.
+
+\subsubsection{Parte 3. Responsabilidades}
+
+Cada práctica tiene un solo responsable humano. Los agentes de la herramienta acompañan al rol, pero no lo sustituyen. La Tabla~\ref{tab:responsabilidades} resume el reparto.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{1cm}}
+\caption{Responsabilidades por rol}\label{tab:responsabilidades}\\
+\toprule
+Rol & Ancla en la Scrum Guide 2020 (paráfrasis) & Prácticas & Total \\
+\midrule
+\endfirsthead
+\caption[]{Responsabilidades por rol (continuación)}\\
+\toprule
+Rol & Ancla en la Scrum Guide 2020 (paráfrasis) & Prácticas & Total \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Product Owner & Responsable de maximizar el valor del producto resultante del trabajo del equipo \parencite[p.~5]{schwaber2020} & P01, P02, P03, P04 & 4 \\
+Scrum Master & Ayuda al equipo a crear Incrementos de alto valor que cumplan la Definition of Done y provoca la remoción de impedimentos \parencite[p.~6]{schwaber2020} & P13, P15, P16, P17, P18, P19 & 6 \\
+Developers & Infunden calidad al adherirse a una Definition of Done \parencite[p.~5]{schwaber2020} & P05, P06, P07, P08, P09, P10, P11, P12, P14 & 9 \\
+\end{longtable}
+}
+
+Ninguna ficha asigna responsabilidades de accesibilidad a estos tres roles. \textcite[p.~357]{ortiz2024} las asignan a un \enquote{Accessibility Team} y a un \enquote{Product Team}. Toda la Tabla~\ref{tab:responsabilidades} es, por tanto, decisión de diseño. Dos asignaciones requieren una nota. La Scrum Guide atribuye la Definition of Done al Scrum Team y su cumplimiento a los Developers \parencite[p.~12]{schwaber2020}; que el Scrum Master facilite P13 y compruebe P16 es diseño. Además, P06 supone que quienes diseñan se consideran Developers; si el equipo no tiene diseñador, la práctica no aplica.
+
+\subsubsection{Parte 4. Criterios de verificación (WCAG 2.2 AA)}
+
+La Parte 4 es la lista inicial de criterios contra los que se verifica cada ítem. Tiene 15 criterios; la autora decidirá cuántos entran al piloto. La Tabla~\ref{tab:criterios} separa los criterios cuyo número, nombre y nivel constan en una ficha de los que están pendientes de verificar contra WCAG 2.2 \parencite{w3cwai2023}. Mientras no se verifique el texto normativo, las prácticas P02, P03 y P13 remiten solo a los criterios con ficha. Ninguna ficha reporta datos empíricos sobre los criterios nuevos de WCAG 2.2.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{6.2cm}}
+\caption{Criterios de verificación iniciales y su estado de respaldo}\label{tab:criterios}\\
+\toprule
+Criterio & Nivel & Estado & Respaldo y verificación \\
+\midrule
+\endfirsthead
+\caption[]{Criterios de verificación (continuación)}\\
+\toprule
+Criterio & Nivel & Estado & Respaldo y verificación \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1.1.1 Contenido no textual & A & Con ficha (número, nombre y nivel) & \textcite[p.~456]{fuglerud2024}; los verificadores tradicionales no lo prueban de forma confiable (p.~455). Herramienta más revisión humana \\
+1.4.5 Imágenes de texto & AA & Con ficha (número, nombre y nivel) & \textcite[p.~456]{fuglerud2024}. Igual que 1.1.1 \\
+3.1.1 Idioma de la página & A & Con ficha (número, nombre y nivel) & \textcite[p.~456]{fuglerud2024}. Herramienta; revisión humana recomendable (p.~459) \\
+3.1.2 Idioma de las partes & AA & Con ficha (número, nombre y nivel) & \textcite[p.~456]{fuglerud2024}. Igual que 3.1.1 \\
+1.3.1 Información y relaciones & Pendiente de verificar contra WCAG 2.2 & Con ficha (número y nombre) & \textcite[p.~356]{ortiz2024} reportan fallos en este criterio en una auditoría de 2023. Verificación por definir según la herramienta \\
+4.1.2 Nombre, función, valor & Pendiente de verificar contra WCAG 2.2 & Con ficha (número y nombre) & \textcite[p.~356]{ortiz2024}. Verificación por definir según la herramienta \\
+1.4.3 Contraste (mínimo) & Pendiente de verificar contra WCAG 2.2 & Pendiente de verificar contra WCAG 2.2 (número, nombre y nivel) & La ficha solo respalda el problema: \textcite[p.~235]{nacheva2024} reporta colores de fondo y de texto sin contraste suficiente. Herramienta \\
+2.1.1 Teclado; 2.4.7 Foco visible & Pendiente de verificar contra WCAG 2.2 & Pendiente de verificar contra WCAG 2.2 (número, nombre y nivel) & [FUENTE PENDIENTE: texto normativo de WCAG 2.2]. Revisión manual con teclado (P08) \\
+2.4.11 Foco no oculto (mínimo); 2.5.7 Movimientos de arrastre; 2.5.8 Tamaño del objetivo (mínimo); 3.3.8 Autenticación accesible (mínimo) & Pendiente de verificar contra WCAG 2.2 & Pendiente de verificar contra WCAG 2.2 (número, nombre, nivel y condición de \enquote{nuevo en 2.2}) & [FUENTE PENDIENTE: texto normativo de WCAG 2.2]. Verificación por definir \\
+3.2.6 Ayuda consistente; 3.3.7 Entrada redundante & Pendiente de verificar contra WCAG 2.2 & Pendiente de verificar contra WCAG 2.2 (número, nombre, nivel y condición de \enquote{nuevo en 2.2}) & [FUENTE PENDIENTE: texto normativo de WCAG 2.2]. Verificación por definir \\
+\end{longtable}
+}
+
+\subsubsection{Parte 5. Mecanismo de mejora}
+
+El mecanismo de mejora es la Retrospectiva. El ciclo tiene cuatro pasos: medir los indicadores del Sprint (P17), inspeccionar y decidir una acción (P18), cambiar la DoD y las listas de verificación (P13 y P15) y volver a medir en el Sprint siguiente. Los dos pasos que ocurren dentro del evento son P17 y P18.
+
+Este mecanismo es la parte del marco con menos respaldo. Ninguna ficha trata la Retrospectiva como mecanismo de mejora de accesibilidad. Las fichas de modelos de madurez \parencite{nacheva2024,halbach2024} aportan contexto y, con C7, un instrumento de diagnóstico, pero no respaldan el mecanismo. La Scrum Guide respalda el propósito del evento y que este inspecciona la Definition of Done \parencite[p.~10]{schwaber2020}, no que se mejore la accesibilidad. [FUENTE PENDIENTE: guía o estudio empírico sobre cómo cerrar el ciclo de mejora de accesibilidad en equipos ágiles.]
+
+\subsection{Prácticas del marco}
+\label{sec:practicas}
+
+El marco define 19 prácticas, P01 a P19, organizadas en tres agentes por rol y no por fase. El agente del Product Owner tiene su énfasis temprano (Product Backlog, historias, criterios de aceptación y Planning). El de los Developers se centra en la construcción y la verificación. El del Scrum Master se centra en la Definition of Done y en la mejora. El agente prepara borradores y listas; el responsable de cada práctica es el rol humano indicado.
+
+Llevar la accesibilidad a todo el ciclo, y no dejarla para el final, es un principio de diseño de esta tesis (\emph{shift left}). Como contexto, \textcite[p.~ii]{roll2025} investiga incorporar la accesibilidad desde el inicio del proceso. Aplicado al marco, 15 de las 19 prácticas (todas salvo P15 a P18) ocurren antes del Review; además, P13, P15 y P19 se preparan antes del primer Sprint.
+
+La Tabla~\ref{tab:practicas} presenta cada práctica con su rol, su punto de inserción, su descripción, su criterio verificable y su tipo de respaldo.
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.3cm}}
+\caption{Las 19 prácticas del marco}\label{tab:practicas}\\
+\toprule
+ID & Rol y punto de inserción & Práctica y descripción & Criterio verificable & Tipo de respaldo \\
+\midrule
+\endfirsthead
+\caption[]{Las 19 prácticas del marco (continuación)}\\
+\toprule
+ID & Rol y punto de inserción & Práctica y descripción & Criterio verificable & Tipo de respaldo \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+P01 & PO; Product Backlog (refinamiento) & \textbf{Necesidad de accesibilidad en la historia.} Al refinar un ítem que cambia la interfaz, el PO completa la línea de necesidad de la plantilla C2 con las barreras posibles de los usuarios finales. Son destinatarios descritos, no participantes. & Campo completo antes de la Planning. No aplica criterio WCAG; es insumo de P02. & (b). Falta fuente arbitrada. [FUENTE PENDIENTE: estudio sobre considerar necesidades de usuarios con discapacidad al redactar historias en equipos ágiles.] \\
+P02 & PO; Product Backlog (refinamiento) & \textbf{Criterios de aceptación de accesibilidad por ítem.} Cada ítem con interfaz lleva criterios verificables agrupados por Perceptible, Operable, Comprensible y Robusto, cada uno ligado a un criterio WCAG con ficha. & Al menos un criterio de aceptación de accesibilidad por ítem, con el número del criterio WCAG. & (b). Contexto: \textcite[p.~356]{ortiz2024} documentan como brecha la ausencia de criterios de aceptación de accesibilidad; el plan no está aplicado. [FUENTE PENDIENTE: fuente que respalde criterios de aceptación por ítem ligados a WCAG 2.2.] \\
+P03 & PO; Product Backlog & \textbf{Hallazgos como ítems ordenados.} Cada hallazgo que no se resuelve en el Sprint se registra como ítem con la etiqueta C5 y el criterio WCAG fallado; el PO lo ordena con el resto. & Ningún hallazgo conocido sin ítem; cada ítem indica el criterio fallado o \enquote{por verificar}. & Mixta. Ficha: gestión y priorización de incidentes \parencite[p.~356]{ortiz2024} y lista ordenada \parencite[p.~10]{schwaber2020}; apoyo indirecto. Diseño: que el PO ordene los hallazgos y la etiqueta. \\
+P04 & PO; Sprint Planning & \textbf{Verificación de preparación en la Planning.} Antes de seleccionar un ítem con interfaz, el PO usa la lista C3 de Planning para confirmar que trae criterios de P02. Si faltan, se completan o el ítem pasa a otro Sprint por acuerdo. & Todos los ítems seleccionados con interfaz tienen criterios de aceptación de accesibilidad. & (c). La Scrum Guide solo define la Planning \parencite[p.~8]{schwaber2020}. \\
+P05 & Developers; Sprint Backlog & \textbf{Tareas de accesibilidad en el Sprint Backlog.} Para cada ítem seleccionado se crean tareas de implementación y de verificación (P07 y P08) enlazadas a los criterios de P02. & Cada ítem con interfaz tiene al menos una subtarea de verificación con el criterio enlazado. & Mixta, por inferencia que combina dos fichas: los Developers planifican el trabajo para cumplir la DoD \parencite[pp.~8, 11]{schwaber2020} y la DoD incluye verificación WCAG \parencite[p.~356]{ortiz2024}. Diseño: subtareas explícitas. \\
+P06 & Developers; Sprint Backlog (diseño) & \textbf{Anotaciones de accesibilidad en el diseño.} Quien diseña entrega el diseño con anotaciones (orden de foco, nombre accesible, contraste, mensajes de error) y otra persona las revisa antes de implementar. & El diseño tiene capa de anotaciones. Indicador: porcentaje de prototipos con anotaciones. & Mixta. Ficha, de apoyo directo para el contenido: revisión y anotaciones en diseño y su indicador \parencite[pp.~356, 358]{ortiz2024}. Diseño: que los diseñadores sean Developers. \\
+P07 & Developers; Sprint Backlog (construcción) & \textbf{Verificación automatizada por ítem.} Antes de pasar el ítem a revisión, quien lo implementó ejecuta la herramienta automática elegida por el equipo, y corrige o registra cada hallazgo (P03). & Informe sin errores abiertos o con cada hallazgo registrado. La herramienta cubre solo un subconjunto de criterios. & Mixta. Ficha: auditorías automatizadas regulares \parencite[p.~237]{nacheva2024} y pruebas manuales y automáticas \parencite[p.~356]{ortiz2024}; límite: los verificadores difieren y cubren subconjuntos distintos \parencite[p.~455]{fuglerud2024}. La prueba de Nacheva no es representativa \parencite[p.~233]{nacheva2024}. Diseño: corrida por ítem. \\
+P08 & Developers; Sprint Backlog (verificación) & \textbf{Revisión manual por ítem.} Una persona distinta de quien implementó el ítem lo revisa con teclado y lector de pantalla contra los criterios de P02 y registra aprobado o hallazgos. & Registro con revisor, herramienta usada y resultado. & Mixta. Ficha: pruebas manuales y automáticas \parencite[p.~356]{ortiz2024}; la verificación humana sigue siendo aconsejable \parencite[p.~459]{fuglerud2024}. Diseño: teclado, lector de pantalla y que sea otra persona. \\
+P09 & Developers; Incremento (integración) & \textbf{Verificación automatizada continua.} La verificación de P07 se ejecuta en cada integración al repositorio principal y avisa de errores nuevos. & Ejecución registrada en cada integración. & (b). [FUENTE PENDIENTE: estudio empírico sobre pruebas de accesibilidad continuas en equipos ágiles.] \\
+P10 & Developers; Daily Scrum & \textbf{Estado de accesibilidad en el Daily.} Los Developers mencionan solo los hallazgos abiertos que bloquean un ítem y los ajustes al Sprint Backlog; el tablero muestra la etiqueta C5. & Cada bloqueo declarado tiene una tarea nueva o actualizada. & (c). La Scrum Guide solo respalda el propósito del evento \parencite[p.~9]{schwaber2020}. \\
+P11 & Developers; Sprint Backlog & \textbf{Revisión humana de lo producido por IA.} Todo texto alternativo, etiqueta, código o resultado propuesto por un agente lo revisa y aprueba una persona antes de marcar el ítem como Done. & En C4, campos \enquote{revisado por} y \enquote{propuesta del agente: aceptada, modificada o rechazada}. & Mixta. Ficha: verificación humana aconsejable y prototipos que requieren ajuste para reducir falsos positivos y negativos \parencite[p.~459]{fuglerud2024}. Los prototipos son de aprendizaje automático y se probaron en pocos sitios. Diseño: extender la regla a cualquier agente, ubicarla antes de Done y asignarla a los Developers. \\
+P12 & Developers; Incremento & \textbf{Verificación del Incremento sobre una muestra de flujos.} Antes del Review se verifica el Incremento integrado, sobre una muestra definida de páginas y flujos críticos, con herramienta y revisión manual. & Lista de la muestra y resultado por página. & Mixta. Ficha: Incremento verificado a fondo \parencite[p.~11]{schwaber2020} y evaluación según criterios normativos \parencite[p.~356]{ortiz2024}. Diseño: muestra, momento y responsable. \\
+P13 & SM; Definition of Done & \textbf{Criterios de accesibilidad en la DoD.} El SM facilita que el equipo agregue a su DoD los criterios WCAG aplicables, la verificación automatizada sin errores abiertos, la revisión manual registrada y la revisión humana de las salidas de IA. & DoD publicada y versionada con esos ítems. & (a). \textcite[p.~356]{ortiz2024} ubican la verificación WCAG en la DoD; la Scrum Guide define la DoD \parencite[p.~12]{schwaber2020}. El plan no está aplicado; que lo facilite el SM es diseño. \\
+P14 & Developers; Definition of Done & \textbf{Cumplir la DoD accesible.} Ningún ítem se marca como Done sin enlace a la evidencia que exige la DoD (informe automático, registro manual y, si aplica, revisión de la salida de IA). & Todos los ítems Done con interfaz tienen los enlaces. & (a). Los Developers deben adherirse a la DoD y el trabajo que no la cumple no es parte del Incremento \parencite[p.~12]{schwaber2020}; verificación WCAG en la DoD \parencite[p.~356]{ortiz2024}. \\
+P15 & SM; todos los eventos (apoyo) & \textbf{Listas de verificación por evento.} El SM mantiene una lista corta por evento (C3) y la revisa tras cada Retrospectiva. No es un evento nuevo. & Versiones fechadas de la lista y marca de uso en cada evento. & (c). Sin respaldo en las fuentes revisadas. \\
+P16 & SM; Sprint Review & \textbf{Review solo con ítems con evidencia de la DoD.} Antes del Review, el SM confirma con la lista C3 que cada ítem a presentar tiene la evidencia de P14; los demás vuelven al Product Backlog. El SM no juzga la conformidad: comprueba que exista la evidencia. & Cero ítems presentados sin evidencia; lista de Review completa. & (a). Un ítem que no cumple la DoD no puede liberarse ni presentarse en el Review y vuelve al Product Backlog \parencite[p.~12]{schwaber2020}. Que lo compruebe el SM es diseño. \\
+P17 & SM; Retrospectiva & \textbf{Inspección de indicadores de accesibilidad.} El SM presenta cuatro indicadores del Sprint tomados de Jira (hallazgos resueltos, puntos de historia asignados a hallazgos, hallazgos por criterio WCAG y porcentaje de prototipos con anotaciones). & Los cuatro indicadores están en la minuta de la Retrospectiva. & Mixta. Ficha: indicadores y generación de métricas \parencite[pp.~357--358]{ortiz2024}; la Retrospectiva inspecciona el Sprint \parencite[p.~10]{schwaber2020}. Diseño: usarlos en ese evento. El plan de Ortiz no los ata a la Retrospectiva. \\
+P18 & SM; Retrospectiva & \textbf{Una acción de mejora con seguimiento.} Cada Retrospectiva termina con una acción de mejora como máximo, con dueño y criterio de éxito; entra al Sprint Backlog y se revisa en la siguiente. & Acción con dueño y criterio; su estado aparece en la minuta siguiente. & (b). [FUENTE PENDIENTE: guía o estudio empírico sobre cómo cerrar el ciclo de mejora de accesibilidad en equipos ágiles.] \\
+P19 & SM; Sprint Planning (y durante el Sprint) & \textbf{Capacitación breve e impedimentos.} El SM detecta en la Planning las brechas de conocimiento o de herramienta, organiza una capacitación breve y registra como impedimento cada bloqueo de accesibilidad. & Lista de impedimentos con estado; capacitaciones con fecha y tema. & Mixta. Ficha: remoción de impedimentos \parencite[p.~6]{schwaber2020} y dependencia del equipo de producto respecto del de accesibilidad por conocimiento insuficiente \parencite[p.~356]{ortiz2024}. Diseño: capacitar como respuesta. \\
+\end{longtable}
+}
+
+En síntesis, tres prácticas son de tipo (a) (P13, P14 y P16), nueve son mixtas (P03, P05, P06, P07, P08, P11, P12, P17 y P19), cuatro son huecos de evidencia de tipo (b) (P01, P02, P09 y P18) y tres son propuestas de diseño de tipo (c) (P04, P10 y P15). Por rol, el Product Owner tiene cuatro prácticas, los Developers nueve y el Scrum Master seis. Las tres prácticas de tipo (a) se apoyan en parte en un plan que no se aplicó \parencite{ortiz2024}, y la evidencia de las mixtas es indirecta. Ninguna práctica cuenta con un estudio que mida su efecto sobre la conformidad WCAG en un equipo Scrum.
+
+Cada práctica tiene una alternativa y un contraargumento documentados en el marco. Dos ejemplos ilustran el tipo de riesgo. Una DoD con demasiados criterios puede dejar casi ningún ítem terminado y empujar al equipo a relajarla (P13). Convertir al Scrum Master en filtro del Review choca con su papel de facilitador (P16). Ninguna fuente cuantifica el costo en tiempo de estas prácticas, de modo que los contraargumentos sobre el tiempo del Sprint quedan sin dato.
+
+\subsection{La Definition of Done accesible}
+\label{sec:dod}
+
+La Definition of Done accesible es el punto del marco con mayor respaldo. La Scrum Guide la define como la descripción formal del estado del Incremento cuando cumple las medidas de calidad requeridas \parencite[p.~12]{schwaber2020}. Si la DoD forma parte de los estándares de la organización, todos los equipos deben seguirla como mínimo; si no, el Scrum Team debe crearla \parencite[p.~12]{schwaber2020}. El plan de \textcite[p.~356]{ortiz2024} incluye la verificación WCAG en la etapa de evaluación según la DoD.
+
+El marco propone que la DoD del equipo incluya, como mínimo, cuatro ítems. Si la organización ya tiene una DoD, estos ítems se suman a ella sin quitar los existentes.
+\begin{enumerate}
+  \item Los criterios WCAG aplicables al ítem fueron revisados (Parte 4; mientras no se verifique WCAG 2.2, los criterios con ficha).
+  \item El informe de la herramienta automatizada no tiene errores abiertos, o cada hallazgo está registrado (P07).
+  \item Existe una revisión manual registrada por una persona distinta de quien implementó el ítem (P08).
+  \item Toda propuesta de un agente de IA fue revisada por una persona (P11).
+\end{enumerate}
+
+La DoD se acuerda antes del primer Sprint, se versiona y se revisa en la Sprint Planning. Dos prácticas la hacen operativa. P14 exige que ningún ítem se marque como Done sin enlaces a la evidencia en el registro C4. P16 aplica la regla de la Scrum Guide: el ítem sin evidencia no se presenta en el Review y vuelve al Product Backlog \parencite[p.~12]{schwaber2020}.
+
+Cumplir la DoD no equivale a conformidad WCAG. La DoD exige evidencia de que se verificó con herramientas y con revisión manual; la conformidad la determinan esas herramientas y la auditoría. Dado que las herramientas difieren y cubren subconjuntos distintos de criterios \parencite[p.~455]{fuglerud2024}, un informe sin errores no se interpreta como conformidad. Como limitación, el plan de Ortiz no se ha aplicado y su arbitraje no está verificado, y la asignación al Scrum Master de facilitar la DoD es diseño, porque la Scrum Guide la atribuye al Scrum Team.
+
+\subsection{Herramienta de apoyo: agentes por rol y página web}
+\label{sec:herramienta}
+
+La herramienta de apoyo reúne tres agentes con skills para Claude Code y una página web. Su motivación es doble: una parte creciente del código la escriben asistentes de IA, y la accesibilidad de lo que generan es un tema de estudio reciente (antecedentes: \cite{ahmed2025,suh2025,mowar2025,fathallah2025}). Estas referencias se mencionan solo como antecedentes y no respaldan ninguna afirmación del capítulo. [FICHA PENDIENTE: ahmed2025, suh2025, mowar2025, fathallah2025.] Una skill es un paquete de instrucciones que el agente carga cuando la necesita; [FICHA PENDIENTE: zhang2025].
+
+\subsubsection{Reglas comunes}
+
+Los tres agentes comparten ocho reglas de diseño.
+\begin{enumerate}
+  \item Ningún agente declara conformidad WCAG; la determinan herramientas y auditoría manual humana.
+  \item El agente propone y el rol decide (C6). Toda salida es un borrador marcado como pendiente de aprobación del rol.
+  \item No hay sincronización con Jira. Cada salida es texto en Markdown listo para pegar; el agente no lee ni escribe en Jira, y la persona pega lo que el agente necesita como entrada.
+  \item Los agentes no crean roles ni eventos de Scrum.
+  \item Las marcas de respaldo (b) y (c) viajan en las salidas del agente.
+  \item Cada agente añade líneas a un registro local del piloto con la skill de registro, solo con el visto bueno de la persona. Los códigos sustituyen nombres de equipo, producto, URL y personas.
+  \item El registro guarda datos para el análisis de costo-beneficio; no calcula costos ni mide conformidad.
+  \item Línea base propuesta (decisión pendiente, ligada a C7): al inicio del piloto, con la misma herramienta, versión y muestra que se usarán después, se mide la conformidad (errores de la herramienta y hallazgos manuales) y el tiempo dedicado a accesibilidad en el Sprint previo.
+\end{enumerate}
+
+\subsubsection{Los tres agentes}
+
+La Tabla~\ref{tab:agentes} resume la función, las prácticas y los límites de cada agente.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.0cm}}
+\caption{Agentes por rol: función, prácticas y límites}\label{tab:agentes}\\
+\toprule
+Agente (rol) & Función principal y salidas & Prácticas & Límites (lo que no hace) \\
+\midrule
+\endfirsthead
+\caption[]{Agentes por rol (continuación)}\\
+\toprule
+Agente (rol) & Función principal y salidas & Prácticas & Límites (lo que no hace) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+PO (Product Owner) & Genera la historia con necesidad y criterios de aceptación de accesibilidad (plantilla C2) lista para pegar en Jira; la lista de verificación de Planning; el ítem de hallazgo con su etiqueta. Entradas: texto de la historia, descripción de la pantalla y lista de criterios WCAG del piloto. & P01, P02 (b); P03 (mixta); P04 (c) & No declara que un ítem sea conforme. No ordena el Backlog ni decide qué hallazgo sube. No inventa criterios WCAG: usa los de la lista del piloto y marca los demás como pendientes de verificar contra WCAG 2.2. No describe personas reales con discapacidad ni propone reclutarlas. \\
+Developers & Prepara el paquete de verificación del ítem: subtareas con criterio enlazado, comando sugerido de herramienta automatizada, guía de revisión manual con teclado y lector de pantalla, registro C4 listo para pegar, línea para el Daily y sugerencias de corrección marcadas como propuesta de IA. & P05, P06, P07, P08, P11, P12 (mixtas); P09 (b); P10 (c); P14 (a) & No declara conformidad ni escribe que un ítem \enquote{pasa} WCAG: informa lo que devuelve la herramienta. No marca ítems como Done. No ejecuta comandos: los sugiere y la persona los ejecuta (decisión abierta de diseño). No sustituye la revisión manual, que ejecuta otra persona. No supone que un informe sin errores signifique conformidad. \\
+SM (Scrum Master) & Genera el texto de la DoD accesible, las listas de verificación por evento, la lista de impedimentos y capacitaciones, la tabla de ítems con o sin evidencia para el Review y el paquete de Retrospectiva (indicadores, estado de la acción anterior y una acción propuesta). & P13, P16 (a); P17, P19 (mixtas); P15 (c); P18 (b) & No decide si un ítem cumple la DoD ni lo presenta o retira: propone, y el SM y los Developers deciden. No fija la acción de mejora. No calcula indicadores sin datos de entrada. No concluye eficacia con pocos Sprints. \\
+\end{longtable}
+}
+
+Las funciones principales dependen de la solidez de las prácticas que implementan. La del agente PO depende de P01 y P02, ambas de tipo (b). La del agente SM combina prácticas de tipo (a) (DoD y Review) con una acción de mejora de tipo (b). La del agente Developers descansa en prácticas mixtas y en P14; P09 y P10 son opcionales. Estas dependencias se declaran en cada salida del agente.
+
+\subsubsection{Flujo de un Sprint}
+
+La Tabla~\ref{tab:flujo} describe cómo intervienen los agentes en un Sprint completo. Los traspasos son tres: del PO a los Developers (la historia en Markdown), de los Developers al SM (la tabla de registros C4, con las columnas de enlace al informe, al registro manual y a la revisión de la salida de IA) y del SM al PO (una acción de mejora que cambie la plantilla de historia).
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{3.3cm}}
+\caption{Flujo de un Sprint con los tres agentes}\label{tab:flujo}\\
+\toprule
+Paso & Momento & Agente & Entrega & Quién decide \\
+\midrule
+\endfirsthead
+\caption[]{Flujo de un Sprint (continuación)}\\
+\toprule
+Paso & Momento & Agente & Entrega & Quién decide \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+0 & Antes del primer Sprint & SM & DoD accesible y listas de verificación por evento & Scrum Team, facilita el SM \\
+1 & Refinamiento & PO & Historia con necesidad y criterios (C2) & PO \\
+2 & Refinamiento o durante el Sprint & PO & Ítems de hallazgo con etiqueta & PO ordena \\
+3 & Sprint Planning & PO, SM & Lista de verificación de Planning; brechas y capacitación & PO; equipo \\
+4 & Sprint Planning & Developers & Subtareas de verificación & Developers \\
+5 & Construcción & Developers & Comandos de herramienta y sugerencias de IA & Developers \\
+6 & Verificación & Developers & Guía manual y registro C4 & Otra persona del equipo \\
+7 & Daily & Developers & Línea con bloqueos abiertos & Developers \\
+8 & Antes del Review & Developers, SM & Muestra del Incremento verificada; lista de verificación de Review & Developers; SM \\
+9 & Sprint Review & SM & Ítems presentados con evidencia & Equipo \\
+10 & Retrospectiva & SM & Paquete de Retrospectiva y una acción propuesta & Scrum Team \\
+11 & Sprint siguiente & Todos & Cambios en la DoD, las listas o la plantilla & Scrum Team \\
+\end{longtable}
+}
+
+\subsubsection{La página web}
+
+La página web presenta el marco por rol y por práctica, con el respaldo de cada práctica, el material de cada rol, las skills descargables y las instrucciones de instalación. Se desarrolla como prototipo y se publicará en GitHub Pages. La página es un artefacto de difusión del marco: no ejecuta los agentes ni se conecta con Jira.
+
+La página debe cumplir WCAG 2.2 nivel AA. Su evaluación usa las mismas herramientas que el piloto: axe-core y pa11y, más una lista de verificación manual (véase la sección~\ref{sec:herramienta-eval}). Qué elementos no cubren las herramientas, como los desplegables o los filtros, se declara en cada informe. La conformidad de la página la determinan las herramientas y la auditoría manual, no su autor.
+
+\subsection{Configuración mínima y costo de adopción}
+\label{sec:costo-adopcion}
+
+La configuración mínima es lo que un equipo necesita antes del primer Sprint para adoptar el marco. Se propone la siguiente.
+\begin{itemize}
+  \item Un equipo Scrum de cinco a diez personas con roles de Product Owner, Scrum Master y Developers, que usa Jira.
+  \item Claude Code con los tres agentes y las skills instalados.
+  \item Una herramienta de análisis automatizado en el equipo (axe-core o pa11y) y un navegador compatible. Para axe-core se requiere un chromedriver de la misma versión que el navegador (véase la sección~\ref{sec:automatizada}).
+  \item Un lector de pantalla elegido por el equipo para la revisión manual.
+  \item En Jira, la etiqueta \enquote{accesibilidad} y los campos o enlaces para la necesidad de accesibilidad y el registro de verificación.
+  \item Una DoD versionada con los cuatro ítems de la sección~\ref{sec:dod} y las listas de verificación por evento.
+  \item Un archivo local de registro del piloto por equipo, con códigos en lugar de nombres.
+\end{itemize}
+
+El costo de adopción tiene cuatro componentes: arranque, ejecución por Sprint, capacitación y herramientas. El costo de arranque incluye la configuración, la capacitación inicial y la elaboración de la DoD inicial. El costo de ejecución es el tiempo que cada persona dedica a las prácticas en cada Sprint. El costo de capacitación incluye las sesiones breves de P19. El costo de herramientas incluye el uso de Claude Code y de otras herramientas, si aplican licencias. \pendiente{Costo de las licencias de Claude Code y de las demás herramientas en los equipos piloto.}
+
+La información sobre el costo de adopción es escasa. \textcite{bai2017} estudiaron el análisis de costo-beneficio de las pruebas de accesibilidad en desarrollo ágil; se menciona solo como antecedente y no respalda ninguna conclusión de este capítulo [FICHA PENDIENTE: bai2017]. La tesis de \textcite[pp.~78--79]{roll2025} señala que los costos de incorporar accesibilidad desde el inicio frente a readaptarla no se cuantificaron. [FUENTE PENDIENTE: estudios que cuantifiquen el costo de prácticas de accesibilidad en equipos ágiles.] Por ello, el costo de las prácticas se medirá en el piloto (sección~\ref{sec:costo-beneficio}) y no se asume.
+
+Los costos tienen riesgos conocidos que el marco no elimina. Los tiempos son estimaciones de las personas. El piloto cubre pocos Sprints y los equipos son pocos. El costo de arranque puede ser alto frente a la ganancia de los primeros Sprints. Estos riesgos se retoman en la sección~\ref{sec:validez}.
+
+\section{Población, muestra y contexto del estudio}
+\label{sec:poblacion}
+
+El estudio se realiza en equipos de desarrollo de productos web que usan Scrum según la Scrum Guide 2020, Jira para gestionar el trabajo y Claude Code. La población objetivo son los equipos Scrum de cinco a diez personas con esas características. La Scrum Guide describe un equipo típico de diez personas o menos \parencite[p.~5]{schwaber2020}, lo que es coherente con ese rango.
+
+La muestra es intencional y por conveniencia, no probabilística. Se seleccionan al menos dos equipos piloto que cumplan estos criterios de inclusión:
+\begin{itemize}
+  \item trabajar con Scrum en ciclos de Sprint con los eventos y roles de la Scrum Guide 2020;
+  \item usar Jira para el Product Backlog y el Sprint Backlog;
+  \item usar Claude Code en el trabajo de desarrollo;
+  \item desarrollar un producto web;
+  \item tener entre cinco y diez integrantes;
+  \item aceptar el consentimiento informado de sus integrantes y la autorización de su organización (sección~\ref{sec:etica}).
+\end{itemize}
+
+Un equipo ya está identificado y cumple Scrum, Jira y Claude Code. \pendiente{Descripción del equipo identificado (tamaño, producto, antigüedad y experiencia previa en accesibilidad) y de los equipos adicionales: por completar con los datos de los equipos.}
+
+Cada equipo participa durante cuatro a seis Sprints. Antes del primer Sprint se realiza la preparación (DoD, listas de verificación, capacitación inicial y, si la autora lo decide, la línea base de diagnóstico C7). \pendiente{Duración del Sprint de cada equipo y fechas del piloto.}
+
+El plan de contingencia es escalonado y se propone como sigue. \pendiente{Esta propuesta requiere la confirmación de la autora y de las asesoras.}
+\begin{enumerate}
+  \item \textbf{Escenario previsto.} Dos o más equipos completan de cuatro a seis Sprints.
+  \item \textbf{Un equipo adicional no se concreta.} Se continúa con el equipo identificado como estudio de caso único y se declara como limitación que no hay réplica; se mantiene la búsqueda de un segundo equipo que cumpla los criterios de inclusión.
+  \item \textbf{Un equipo abandona o queda con menos de cuatro Sprints.} Se reportan los Sprints completados, se identifica el motivo y se tratan los resultados de ese equipo como parciales. \pendiente{Número mínimo de Sprints para incluir los datos de un equipo en el análisis.}
+  \item \textbf{Ningún equipo completa el piloto.} Se documenta el diseño y los resultados parciales, y se reformula el alcance de la validación con las asesoras.
+\end{enumerate}
+
+Con pocos equipos y pocos Sprints, el análisis es descriptivo y no inferencial. La unidad de análisis es el ítem del Sprint para la verificación, el Sprint para los indicadores y el equipo para el costo y la percepción. Los resultados se interpretan como indicativos de efectividad en ese contexto y no se generalizan a organizaciones de otra escala o cultura de desarrollo.
+
+Las personas con discapacidad no son participantes. Los usuarios finales con discapacidad aparecen en las historias solo como destinatarios descritos por el equipo; no se recluta, entrevista ni evalúa a ninguno. La participación se limita a los integrantes de los equipos Scrum.
+
+\section{Instrumentos y técnicas de recolección de datos}
+
+La evaluación combina herramientas automatizadas, auditoría manual humana, registros del proceso, instrumentos cualitativos y un modelo de costo-beneficio. La Tabla~\ref{tab:instrumentos} relaciona cada instrumento con lo que mide y con el momento de aplicación.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{2.9cm}}
+\caption{Instrumentos de recolección de datos}\label{tab:instrumentos}\\
+\toprule
+Instrumento & Qué registra & Momento & Quién lo aplica \\
+\midrule
+\endfirsthead
+\caption[]{Instrumentos (continuación)}\\
+\toprule
+Instrumento & Qué registra & Momento & Quién lo aplica \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Evaluación automatizada (axe-core, pa11y) & Errores reportados por la herramienta, por criterio y por página & Línea base, por ítem (P07), Incremento (P12) y medición final & Equipo; autora en línea base y final \\
+Auditoría manual & Hallazgos por criterio con teclado y lector de pantalla & Por ítem (P08) y, de forma independiente, en línea base y medición final & Persona distinta de quien implementa; auditor de la investigación \\
+Métricas e indicadores & Indicadores del Sprint, proceso y uso de IA & Cada Sprint y cierre del piloto & Equipo (SM) e autora \\
+Instrumentos cualitativos & Percepción de integrantes sobre el marco y la herramienta & Fin del piloto y Retrospectivas & Autora \\
+Evaluación de la herramienta & Usabilidad percibida (SUS), aceptación de propuestas de los agentes y accesibilidad de la página & Fin del piloto & Autora \\
+Registro de costos & Minutos por práctica, costo de arranque y costos de herramientas & Cada Sprint & Equipo; agentes con visto bueno \\
+\end{longtable}
+}
+
+\subsection{Evaluación técnica automatizada}
+\label{sec:automatizada}
+
+La evaluación automatizada usa dos herramientas de código abierto, axe-core y pa11y, ejecutadas desde la línea de comandos. Los comandos se verificaron el 29 de noviembre de 2026 en macOS y pueden variar según la versión del navegador. Para axe-core se usa la interfaz de línea de comandos en la versión 4.14.1:
+
+\begin{quote}
+\ttfamily\raggedright
+npx @axe-core/cli <url> --chromedriver-path <ruta/al/chromedriver>
+\end{quote}
+
+El chromedriver debe tener la misma versión que Chrome. Sin indicar la ruta, la ejecución falló por desajuste de versiones. Se instala con \texttt{npx @puppeteer/browsers install chromedriver@<versión> --path <carpeta>}. Para varias URL se separan con espacios, no con comas. Para pa11y, en la versión 10.0.0, el comando funcionó sin cambios y requiere el navegador que descarga puppeteer:
+
+\begin{quote}
+\ttfamily\raggedright
+npx pa11y <url>
+\end{quote}
+
+Para usar también el motor de axe, pa11y admite \texttt{--runner axe --runner htmlcs}. El comando \texttt{npx} descarga y ejecuta código desde internet, por lo que se confirma el nombre exacto del paquete antes de ejecutarlo.
+
+Las herramientas cubren solo un subconjunto de criterios y sus resultados difieren \parencite[p.~455]{fuglerud2024}. Por esa razón, el uso de dos herramientas y la auditoría manual son complementarios, y ningún informe automático se interpreta como conformidad. Los criterios que las herramientas no prueban de forma confiable, como 1.1.1, requieren revisión humana \parencite[pp.~455, 459]{fuglerud2024}. \textcite[p.~237]{nacheva2024} describe las evaluaciones automatizadas como fuente de información accionable para corregir.
+
+Para que las mediciones sean comparables, se registran la herramienta, su versión, la fecha y la muestra de páginas. La línea base y la medición final usan la misma herramienta, versión y muestra. Los informes se resumen en número de errores, criterio y elemento afectado. Las URL y los productos se pseudonimizan con códigos. \pendiente{Muestra de páginas y flujos de cada producto, definida con el equipo.}
+
+\subsection{Auditoría manual}
+
+La auditoría manual verifica lo que las herramientas no prueban de forma confiable. Se distinguen dos niveles. El primero es la revisión manual por ítem de P08, que realiza dentro del Sprint una persona del equipo distinta de quien implementó el ítem. El segundo es la auditoría de la investigación, que se realiza en la línea base y en la medición final sobre la misma muestra de páginas, por un auditor ajeno al equipo. Esta separación evita que el equipo evalúe su propio trabajo como medida final. \pendiente{Persona que realizará la auditoría de la investigación y su experiencia en accesibilidad.}
+
+El procedimiento consiste en recorrer la muestra con teclado y lector de pantalla y registrar, por criterio, el resultado y la evidencia. La guía incluye pasos como recorrer los controles con la tecla Tab en un orden razonable, activar botones con Enter o Espacio y verificar que el lector de pantalla anuncie nombre y función de cada control, y que el texto alternativo describa la imagen. Los criterios de teclado (2.1.1 y 2.4.7) están pendientes de verificar contra WCAG 2.2. \textcite[p.~36]{roll2025} describe una auditoría con una extensión de navegador y el lector NVDA, usada solo como contexto. [FUENTE PENDIENTE: WCAG-EM u otro método de muestreo de páginas y de evaluación manual de conformidad.]
+
+Los resultados se registran en C4 con el revisor, la herramienta usada y el resultado. La conformidad se informa como hallazgos por criterio, nunca como un juicio de un agente.
+
+\subsection{Métricas e indicadores}
+\label{sec:metricas}
+
+Las métricas se agrupan en cuatro familias. La Tabla~\ref{tab:metricas} las define. Los cuatro indicadores del Sprint provienen de la Tabla 1 de \textcite[p.~358]{ortiz2024}, que no se aplicó en la práctica; su uso en la Retrospectiva es diseño de esta tesis.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.1cm}}
+\caption{Métricas e indicadores del piloto}\label{tab:metricas}\\
+\toprule
+Familia & Indicador & Fuente del dato & Respaldo \\
+\midrule
+\endfirsthead
+\caption[]{Métricas e indicadores (continuación)}\\
+\toprule
+Familia & Indicador & Fuente del dato & Respaldo \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Conformidad & Errores reportados por la herramienta antes y después de corregir un ítem; errores por criterio y por página en la línea base y la medición final & Informes de axe-core y pa11y & \textcite[p.~455]{fuglerud2024} (límites) \\
+Conformidad & Hallazgos manuales por criterio WCAG en la línea base y la medición final & Auditoría manual & Diseño \\
+Proceso (Sprint) & Hallazgos resueltos por Sprint & Jira, etiqueta C5 & \textcite[p.~358]{ortiz2024} \\
+Proceso (Sprint) & Puntos de historia asignados a hallazgos de accesibilidad & Jira, etiqueta C5 & \textcite[p.~358]{ortiz2024} \\
+Proceso (Sprint) & Hallazgos por criterio WCAG & Jira, etiqueta C5 & \textcite[p.~358]{ortiz2024} \\
+Proceso (Sprint) & Porcentaje de prototipos con anotaciones de accesibilidad & Archivos de diseño & \textcite[p.~358]{ortiz2024} \\
+Proceso (adherencia) & Ítems con interfaz seleccionados que traían criterios de aceptación de accesibilidad; ítems Done con enlaces a la evidencia; ítems devueltos al Backlog; acciones de mejora cumplidas & Jira, registros C4 y minutas & Diseño \\
+Uso de IA & Propuestas de los agentes aceptadas, modificadas y rechazadas & Registro del piloto & Diseño \\
+Costo & Minutos reportados por tarea y costo de arranque & Registro del piloto & Diseño \\
+\end{longtable}
+}
+
+Estas métricas tienen límites que se declaran. Con pocos Sprints los indicadores serán ruidosos y no permiten concluir sobre efectividad. Los minutos son autoestimados. Los errores de la herramienta son un número que reporta una herramienta con cobertura parcial, no una medida de conformidad. La interpretación de las métricas es responsabilidad de la autora.
+
+\subsection{Instrumentos cualitativos}
+
+Los instrumentos cualitativos recogen la percepción de los integrantes sobre el marco y la herramienta. Se usan tres. El primero es una entrevista semiestructurada al final del piloto con integrantes de cada rol (Product Owner, Scrum Master y Developers). Hay un antecedente en la literatura: \textcite[p.~355]{ortiz2024} entrevistaron de forma semiestructurada a profesionales de distintos roles de producto y a especialistas de accesibilidad. El segundo es un cuestionario breve de preguntas abiertas sobre barreras y utilidad de cada práctica. El tercero son las minutas de las Retrospectivas y las notas de campo de la autora sobre las decisiones del equipo. \pendiente{Guion de entrevista y cuestionario por rol: por diseñar.}
+
+El análisis cualitativo es temático y se hace de forma manual. Conforme a la regla D15 de uso de IA, ninguna respuesta, transcripción ni información de participantes se envía a herramientas de IA. [FUENTE PENDIENTE: método de análisis cualitativo que se adoptará (por ejemplo, análisis temático) y su procedimiento de codificación.]
+
+\subsection{Evaluación de la herramienta}
+\label{sec:herramienta-eval}
+
+La evaluación de la herramienta combina tres fuentes: usabilidad percibida, aceptación de las propuestas de los agentes y accesibilidad de la página web. La usabilidad se entiende como la eficacia, la eficiencia y la satisfacción con que usuarios específicos logran sus objetivos en un contexto de uso \parencite{iso2018}.
+
+La usabilidad percibida se mide con la System Usability Scale (SUS), una escala breve de usabilidad \parencite{brooke1996}, aplicada a los integrantes de los equipos al final del piloto. [FICHA PENDIENTE: sauro2011, para los valores de referencia con que se interpretará el puntaje.] [FUENTE PENDIENTE: versión de SUS validada en español, o justificación de la traducción que se use.] \textcite[p.~76]{roll2025} reporta un aumento de la puntuación SUS en una versión accesible frente a una inaccesible; se cita solo como antecedente de contexto. La SUS mide la percepción de la herramienta; no mide su efecto sobre la conformidad.
+
+La aceptación de las propuestas se mide con el registro del piloto: qué proporción de las propuestas de cada agente fueron aceptadas, modificadas o rechazadas por la persona. Esta proporción indica la utilidad percibida de las salidas, no su calidad técnica; la calidad la determinan las herramientas y la revisión manual.
+
+La accesibilidad de la página se evalúa con axe-core, pa11y y una lista de verificación manual, con los mismos criterios de la sección~\ref{sec:automatizada}. Los informes declaran qué no se analizó.
+
+\subsection{Modelo de costo-beneficio}
+\label{sec:costo-beneficio}
+
+El modelo de costo-beneficio responde la cuarta pregunta específica de la tesis: cuál es la relación costo-beneficio de adoptar el marco frente a integrar un especialista en accesibilidad al equipo. Corresponde al tema de costos y beneficios de la revisión de literatura (RQ5 del protocolo), cuyas fuentes con ficha no aportan cifras de costo. La comparación se hace por estimación, con base en tarifas de mercado, y no con un grupo de comparación real.
+
+El costo de adopción del marco se calcula con los datos del registro del piloto (propuesto):
+\begin{equation}
+C_{\mathrm{marco}} = (H_{\mathrm{arranque}} + \sum_{s=1}^{n} H_{s})\, t_{\mathrm{equipo}} + C_{\mathrm{herr}}
+\end{equation}
+donde $H_{\mathrm{arranque}}$ son las horas de configuración, capacitación y DoD inicial; $H_{s}$ son las horas dedicadas a las prácticas en el Sprint $s$; $n$ es el número de Sprints; $t_{\mathrm{equipo}}$ es la tarifa horaria del equipo; y $C_{\mathrm{herr}}$ es el costo de licencias y herramientas. Las horas se obtienen de los minutos reportados en el registro.
+
+El costo del especialista se estima para el mismo periodo:
+\begin{equation}
+C_{\mathrm{esp}} = h_{\mathrm{esp}}\, t_{\mathrm{esp}}
+\end{equation}
+donde $h_{\mathrm{esp}}$ son las horas que un especialista dedicaría al equipo y $t_{\mathrm{esp}}$ es su tarifa. Como insumo de mercado se consideran dos fuentes de salario de QA en México \parencite{indeed2026,jooble2026} y una oferta de empleo de analista de accesibilidad \parencite{onward2026}. Estas fuentes no cuantifican el costo de integrar un especialista a un equipo Scrum: son referencias de tarifas. \pendiente{Cifras de tarifa y horas del especialista: por completar con datos de la autora.} [FICHA PENDIENTE: indeed2026, jooble2026, onward2026.]
+
+Los beneficios no se monetizan. Se reportan en las unidades de las métricas: cambio en los errores de las herramientas y en los hallazgos manuales entre la línea base y la medición final, y evolución de los indicadores por Sprint. La comparación es entonces descriptiva: cuánto cuesta adoptar el marco, cuánto cuesta el especialista y qué cambio en conformidad se observó. Se propone presentar al menos dos escenarios de horas y de tarifa del especialista, como análisis de sensibilidad.
+El modelo tiene limitaciones. Los minutos son estimaciones de las personas. Las herramientas tienen cobertura parcial. Pocos Sprints dan datos ruidosos. No hay grupo de comparación, por lo que no se atribuye el cambio observado al marco con certeza. El costo del especialista no se mide en el estudio: se estima con tarifas.
+
+\section{Criterios de validez, confiabilidad y consideraciones éticas}
+\label{sec:validez}
+
+Las amenazas a la validez se identifican y se mitigan antes del piloto. [FUENTE PENDIENTE: fuente metodológica sobre validez de constructo, interna y externa en estudios empíricos de ingeniería de software.]
+
+\subsection{Validez de constructo}
+
+La validez de constructo se refiere a si los instrumentos miden lo que se pretende medir. El constructo central es la conformidad con WCAG 2.2 AA. Se operacionaliza con dos medidas independientes: los errores que reportan las herramientas y los hallazgos de la auditoría manual. Ningún juicio de un agente de IA entra en la medida.
+
+Hay tres amenazas. Primero, las herramientas cubren subconjuntos distintos de criterios \parencite[p.~455]{fuglerud2024}, por lo que un puntaje sin errores subestima los problemas; se mitiga con dos herramientas y auditoría manual. Segundo, los indicadores de proceso provienen de un plan no aplicado \parencite{ortiz2024}, de modo que no están validados; se declaran como diseño. Tercero, los criterios WCAG sin ficha están pendientes de verificar contra WCAG 2.2.
+
+Para la validez de contenido del marco se propone someter la lista de prácticas y criterios a juicio de expertos \parencite{escobar2008}, con un coeficiente de acuerdo como el V de Aiken \parencite{aiken1985}. \pendiente{La autora decide si se realiza este juicio de expertos y con quiénes.}
+
+\subsection{Validez interna}
+
+La validez interna se refiere a si el cambio observado se debe al marco. Con un diseño sin grupo de control y pocos Sprints, el estudio no establece causalidad. Las amenazas principales son:
+\begin{itemize}
+  \item \textbf{Aprendizaje y maduración del equipo:} el equipo puede mejorar por la práctica y no por el marco. Se mitiga con la línea base y con el registro de la experiencia previa en accesibilidad.
+  \item \textbf{Historia:} cambios en el producto, el equipo o las prioridades durante el piloto. Se documentan en las minutas y las notas de campo.
+  \item \textbf{Instrumentación:} cambios de versión de las herramientas. Se fija la versión y se registra cualquier cambio.
+  \item \textbf{Efecto de ser observado:} los integrantes pueden esforzarse más durante el piloto. Se declara como limitación.
+  \item \textbf{Sesgo del evaluador:} la autora diseña el marco y evalúa el piloto. Se mitiga con auditoría manual con criterios explícitos y, si es viable, una segunda revisión de una submuestra. \pendiente{Definir quién realiza la segunda revisión.}
+\end{itemize}
+
+\subsection{Validez externa y confiabilidad}
+
+La validez externa es limitada. El estudio se realiza con dos o más equipos, un conjunto de tecnologías (Scrum Guide 2020, Jira, Claude Code, productos web) y cuatro a seis Sprints. Los resultados son indicativos en ese contexto y no se generalizan a otras escalas de organización ni a otros métodos ágiles. Los resultados no incluyen la experiencia de uso de personas con discapacidad.
+
+La confiabilidad busca que otra persona pueda repetir el procedimiento. Para ello se documentan los comandos y versiones de las herramientas, la muestra de páginas, las plantillas, las skills y los criterios de la auditoría. Las salidas de un modelo de lenguaje pueden variar entre ejecuciones, por lo que se registran el modelo y la versión usados y las propuestas se tratan como borradores sujetos a revisión humana. Los registros del piloto conservan los datos originales sin edición posterior.
+
+\subsection{Consideraciones éticas}
+\label{sec:etica}
+
+La investigación involucra a personas integrantes de equipos de desarrollo y datos de sus productos. Las consideraciones éticas son las siguientes.
+
+\textbf{Consentimiento informado.} Cada integrante de los equipos recibe, antes del piloto, información sobre los objetivos, lo que se registra, el uso de los datos y la posibilidad de retirarse sin consecuencias, y firma su consentimiento informado. Además, cada organización autoriza la participación del equipo y el uso de Claude Code con su código. \pendiente{Formato de consentimiento y autorización; confirmar con las asesoras si el programa exige dictamen de un comité de ética.}
+
+\textbf{Anonimización.} Los registros usan códigos para equipo (por ejemplo, EQ1), producto, URL y personas (por rol: PO, SM o DEV). No se copia contenido de usuarios ni los informes completos de las herramientas; se resumen. Los resultados se reportan por equipo y por rol; no se evalúa el desempeño individual. Los registros se guardan en un archivo local por equipo. \pendiente{Confirmar con las asesoras si hace falta un acuerdo de manejo de datos antes de compartir los registros fuera del equipo.}
+
+\textbf{Datos personales y herramientas de IA.} Ningún dato personal, sensible o confidencial, ni información de participantes, se envía a herramientas de IA. Las skills de los agentes instruyen a pseudonimizar URL y productos y a no pegar contenido de usuarios. El análisis de las respuestas de los participantes se hace sin herramientas de IA.
+
+\textbf{Uso de IA en la tesis.} El uso de IA conforme a la decisión D15 de la investigación: la IA es una herramienta de apoyo y no sustituye el criterio de la autora; las referencias, datos y afirmaciones se verifican con sus fuentes originales; los resultados generados por IA no se usan como evidencia sin validación; las decisiones metodológicas y las conclusiones son responsabilidad de la autora; se documentan los \textit{prompts}, las herramientas y los modelos; y el uso de IA se declara según los lineamientos para el uso de inteligencia artificial generativa de la Universidad de Colima. \pendiente{Confirmar con el programa el formato de la declaración.}
+
+\textbf{Personas con discapacidad.} Las personas con discapacidad no son participantes del estudio. No se las recluta, entrevista ni somete a pruebas de uso. Los usuarios finales con discapacidad se consideran solo como destinatarios descritos en las historias. Esta decisión reduce el riesgo para esas personas, pero limita los resultados: no se mide la experiencia de uso de quienes motivan la accesibilidad. Se declara como limitación del estudio.
+
+% ---------------------------------------------------------------------------------------------
+% REFERENCIAS USADAS (claves de referencias.bib; todas con ficha o ya presentes en el .bib)
+% Con ficha: schwaber2020, ortiz2024, fuglerud2024 (agregada al .bib), roll2025 (solo contexto, D03), nacheva2024 (ficha: Nacheva 2025; ver nota), halbach2024.
+% Ya en el .bib sin ficha: w3cwai2023, w3c2024, bai2017, brooke1996, sauro2011, iso2018, indeed2026, jooble2026, onward2026,
+%   zhang2025, mowar2025, fathallah2025, ahmed2025, suh2025, escobar2008, aiken1985.
+% Nota: nacheva2024 y ortiz2024 se corrigieron en el .bib contra la ficha y el PDF (Nacheva 2025, pp. 228-238; Ortiz pp. 354-359).
+% Claves sin ficha (bai2017, ahmed2025, suh2025, mowar2025, fathallah2025, zhang2025, sauro2011, indeed2026, jooble2026, onward2026): solo antecedentes, marcadas [FICHA PENDIENTE].
+%
+% PENDIENTES
+% [FUENTE PENDIENTE] texto normativo de WCAG 2.2 (criterios sin ficha).
+% [FUENTE PENDIENTE] guía o estudio sobre cómo cerrar el ciclo de mejora de accesibilidad en equipos ágiles (Parte 5, P18).
+% [FUENTE PENDIENTE] estudio sobre necesidades de usuarios con discapacidad en historias (P01).
+% [FUENTE PENDIENTE] fuente de criterios de aceptación por ítem ligados a WCAG 2.2 (P02).
+% [FUENTE PENDIENTE] estudio sobre pruebas de accesibilidad continuas en equipos ágiles (P09).
+% [FUENTE PENDIENTE] estudios que cuantifiquen el costo de prácticas de accesibilidad en equipos ágiles.
+% [FUENTE PENDIENTE] WCAG-EM u otro método de muestreo y evaluación manual.
+% [FUENTE PENDIENTE] método de análisis cualitativo.
+% [FUENTE PENDIENTE] versión de SUS validada en español.
+% [FUENTE PENDIENTE] fuente metodológica sobre validez en estudios empíricos de ingeniería de software.
+% Datos por completar (\pendiente): descripción de los equipos, fechas, muestra de páginas, auditor, cifras de tarifa del especialista, licencias,
+%   guion de entrevistas, formatos de consentimiento, umbral mínimo de Sprints, juicio de expertos, decisiones D1-D10 del marco.

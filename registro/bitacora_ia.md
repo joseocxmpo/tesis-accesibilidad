@@ -1,0 +1,16 @@
+# Bitácora de uso de IA
+
+Sirve para la declaración de uso de IA de la tesis.
+
+| Fecha | Tarea | Agentes y modelos | Archivos creados o cambiados |
+| --- | --- | --- | --- |
+| 2026-11-29 | Diagnóstico del estado del proyecto y preguntas para definir siguiente paso (prioridad: marco v0.1; fuentes: PDFs + web) | Jefe (Claude Opus 5.5), sin subagentes | registro/bitacora_ia.md |
+| 2026-11-29 | Instalación de poppler para leer PDFs; verificación de lectura de la tesis (63 págs., caps. 1 y 2) | Jefe (Claude Opus 5.5), sin subagentes | registro/bitacora_ia.md |
+| 2026-11-29 | Acceso al repo tesis-accesibilidad (clon de lectura en scratchpad) y entrevista con la autora sobre alcance del avance: cap. 3, marco v0.1, agentes por rol, prototipo, LaTeX | Jefe (Claude Opus 5.5), sin subagentes | registro/bitacora_ia.md |
+| 2026-11-29 | Unión del repo con la carpeta local; actualización de CLAUDE.md (RQ1–RQ5, LaTeX, producto, piloto, alcance) y matriz | Jefe (Claude Opus 5.5) | CLAUDE.md, .gitignore, investigacion/matriz_cobertura.md |
+| 2026-11-29 | Plantilla LaTeX y migración de caps. 1 y 2; ajustes de alcance (3 agentes, sin participantes con discapacidad) | redactor, revisor (Claude Opus 5.5) | 07_redaccion/ (main.tex, capitulos/, referencias.bib, README.md), revisiones/2026-11-29_migracion_latex.md |
+| 2026-11-29 | Fichas de 7 fuentes, inventario de 15 semillas, 8 fuentes web propuestas; 2 vueltas de revisión, aprobado | investigador, revisor (Claude Opus 5.5) | investigacion/fichas/ (7), investigacion/fuentes_propuestas.md, investigacion/matriz_cobertura.md, revisiones/2026-11-29_fichas_v1.md |
+| 2026-11-29 | Marco v0.1 (19 prácticas, 5 partes, 3 agentes por rol) con huecos marcados; 2 vueltas de revisión, aprobado | arquitecto-marco, revisor (Claude Opus 5.5) | marco/marco_v0.1.md, revisiones/2026-11-29_marco_v0.1.md |
+| 2026-11-29 | Material por rol, diseño de 3 agentes (PO, Developers, SM), 4 skills y 3 agentes del piloto como propuesta; 2 vueltas de revisión, aprobado | autor-roles, revisor (Claude Opus 5.5) | marco/roles/ (3), marco/agentes/diseno_agentes_v0.1.md, propuestas_skills/ (4 skills + agentes_piloto/), revisiones/2026-11-29_agentes_v0.1.md, marco/marco_v0.1.md (encabezado) |
+| 2026-11-29 | Prototipo web "Scrum Accesible" (Vite + React + shadcn, español) en repo local aparte, sin publicar; axe-core y pa11y contra el propio sitio; ajustes en skill de verificación, P16 y rol SM; 2 vueltas de revisión, aprobado | agente general, autor-roles, arquitecto-marco, revisor (Claude Opus 5.5) | ~/Documents/MTI/scrum-accesible (commits 7779c71, 6d33afb), propuestas_skills/verificacion-accesibilidad/SKILL.md, propuestas_skills/agentes_piloto/agente-developers.md, marco/agentes/diseno_agentes_v0.1.md, marco/roles/scrum_master.md, marco/marco_v0.1.md (P16), revisiones/2026-11-29_sitio_v0.1.md |
+| 2026-11-29 | Capítulo 3 en LaTeX (marco completo, población, instrumentos, validez y ética; enfoque y fases pendientes de fichas DSR); corrección de Nacheva y Ortiz en .bib contra PDF; 2 vueltas de revisión, aprobado | redactor, revisor (Claude Opus 5.5) | 07_redaccion/capitulos/cap3_metodologia_marco.tex, 07_redaccion/main.tex, 07_redaccion/referencias.bib, revisiones/2026-11-29_cap3_v1.md |

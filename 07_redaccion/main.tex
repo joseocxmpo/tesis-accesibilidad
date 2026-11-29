@@ -1,0 +1,77 @@
+% Plantilla provisional de la tesis (D18 pendiente: plantilla oficial de la Universidad de Colima).
+% Compilar con: latexmk -pdf main.tex   (ver README.md)
+
+% --- PDF etiquetado (accesible): requiere LaTeX 2024-11 o posterior. No se ha verificado.
+% Si el entorno lo soporta, descomentar la línea siguiente ANTES de \documentclass:
+% \DocumentMetadata{lang=es, pdfstandard=ua-2, pdfversion=2.0, tagging=on}
+
+\documentclass[12pt,letterpaper,oneside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{csquotes}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{longtable}
+
+\usepackage[style=apa, backend=biber]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+\addbibresource{referencias.bib}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+% Texto pendiente de verificación (se conserva tal como está en el original).
+\newcommand{\pendiente}[1]{\textcolor{red}{\emph{#1}}}
+
+\usepackage[hidelinks,pdfusetitle,pdflang={es}]{hyperref}
+\hypersetup{
+  pdftitle={Adopción de Prácticas de Accesibilidad en el Ciclo de Vida de Desarrollo de Software},
+  pdfauthor={José Rodolfo Ocampo Barajas}
+}
+
+\begin{document}
+
+% --- Portada provisional (datos tomados del PDF de la tesis actual) ---
+\begin{titlepage}
+  \centering
+  {\Large Universidad de Colima\par}
+  \vspace{0.5cm}
+  {\large\bfseries Facultad de Telemática\par}
+  \vspace{0.5cm}
+  {\bfseries Maestría en Tecnologías de Internet\par}
+  \vspace{1cm}
+  {\bfseries Tesis\par}
+  \vspace{1.5cm}
+  {\Large\bfseries Adopción de Prácticas de Accesibilidad en el Ciclo de Vida de Desarrollo de Software\par}
+  \vspace{1.5cm}
+  Presenta\par
+  {\bfseries José Rodolfo Ocampo Barajas\par}
+  \vspace{1cm}
+  Asesora\par
+  {\bfseries Dra. Silvia Berenice Fajardo Flores\par}
+  \vspace{0.5cm}
+  Asesora\par
+  {\bfseries Dra. Laura Sanely Gaytan Lugo\par}
+  \vfill
+  Colima, Col., México, fecha
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\include{capitulos/cap1_introduccion}
+\include{capitulos/cap2_estado_arte}
+\include{capitulos/cap3_metodologia_marco}
+% \include{capitulos/cap4_...}  % pendiente (fuera de esta migración)
+
+\printbibliography[title={Referencias bibliográficas}]
+
+\end{document}

@@ -1,0 +1,10 @@
+{
+  "model": "opus",
+  "permissions": {
+    "deny": [
+      "Edit(/fuentes/**)",
+      "Edit(/.claude/**)",
+      "Edit(/registro/decisiones.md)"
+    ]
+  }
+}

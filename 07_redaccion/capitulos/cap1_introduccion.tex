@@ -1,0 +1,84 @@
+% Capítulo 1. Introducción
+% Migrado desde fuentes/tesis_actual/Trabajo de Tesis.pdf (texto sin cambios; solo formato y citas).
+% Marcas %REVISAR: citas del texto que no aparecen en la lista de referencias del PDF.
+
+\chapter{Introducción}
+\label{cap:introduccion}
+
+\section{Planteamiento del problema}
+
+La industria del desarrollo de software ha adoptado de manera generalizada el marco Scrum como modelo de gestión de proyectos. Su estructura iterativa, basada en sprints cortos con entregas incrementales, ha probado ser efectiva para gestionar la complejidad y adaptarse a requisitos cambiantes. Sin embargo, esta transformación metodológica no ha resuelto uno de los déficits de calidad más persistentes en el software contemporáneo: la accesibilidad digital.
+
+La accesibilidad digital es la capacidad de los productos y servicios digitales para ser utilizados por personas con discapacidad, independientemente de sus capacidades físicas, sensoriales, cognitivas o tecnológicas \parencite{w3cwai_intro}. Según la Organización Mundial de la Salud \parencite{oms2023}, % REVISAR: OMS (2023) no aparece en la lista de referencias del PDF
+más de 1,300 millones de personas ---el 16\% de la población mundial--- viven con alguna forma de discapacidad significativa. Para esta población, un producto de software inaccesible puede significar la imposibilidad de acceder a servicios esenciales de salud, educación o trabajo a través de canales digitales.
+
+La magnitud del rezago es verificable a gran escala. El análisis anual de WebAIM sobre el millón de páginas de inicio más visitadas detectó fallos de conformidad con las Pautas de Accesibilidad para el Contenido Web en el 95,9~\% de ellas, cifra que revierte la tendencia de mejora gradual de los seis años previos \parencite{webaim2026}. Este panorama evidencia un problema estructural, dado que la accesibilidad constituye un atributo esencial de la calidad del software y no un componente opcional \parencite{quintal2021}.
+
+A pesar de que las Pautas de Accesibilidad para el Contenido Web (WCAG 2.2) ofrecen un estándar técnico claro y verificable, y de que un marco regulatorio internacional creciente lo hace jurídicamente exigible, la accesibilidad sigue siendo tratada en la mayoría de los equipos como una verificación tardía al final del desarrollo, en lugar de integrarse desde el inicio del proceso \parencite{roll2025,ortiz2024}. En la práctica profesional suele abordarse mediante auditorías externas y remediaciones posteriores al desarrollo. Esta práctica reactiva genera deuda técnica acumulable, eleva significativamente el costo de corrección y no garantiza una experiencia genuinamente inclusiva.
+
+Un fenómeno particularmente relevante para este problema es la difusión de soluciones de overlay o widgets automáticos que prometen resolver la accesibilidad mediante una capa superficial añadida al producto final. La evidencia empírica documenta que estas herramientas no solo fallan en eliminar las barreras existentes, sino que introducen otras nuevas \parencite{makati2024}. Esta investigación se distancia explícitamente de dicho enfoque; la sección~\ref{sec:overlays} presenta la evidencia y la sección~\ref{sec:estatica-dinamica} formula la limitación en términos conceptuales.
+
+El problema central de esta investigación es, en consecuencia, la ausencia de un marco que integre prácticas de accesibilidad digital de forma sistemática en el proceso Scrum ---en sus eventos, artefactos y roles--- con un costo de adopción que los equipos estén dispuestos a asumir. Dos condiciones actuales agravan el problema: los equipos rara vez destinan tiempo y presupuesto a capacitarse o a contratar especialistas en accesibilidad, y una parte creciente del código ya no la escribe directamente una persona, sino asistentes de inteligencia artificial que, por defecto, no garantizan la accesibilidad de lo que generan \parencite{ahmed2025,suh2025}.
+
+\section{Justificación}
+
+\subsection{Perspectiva ética y legal}
+
+La accesibilidad digital es una condición de equidad: cuando un producto de software excluye a personas con discapacidad, les impide ejercer derechos en el espacio digital. Esta obligación ha sido codificada en instrumentos legales de alcance global, desde la Convención sobre los Derechos de las Personas con Discapacidad de la ONU (\citeyear{onu2006}) hasta la Ley Europea de Accesibilidad, que extiende las obligaciones al sector privado a partir de junio de 2025 \parencite{roll2025}. El contexto regulatorio es cada vez más exigente e incluye, además, la actualización del Título II de la ADA en Estados Unidos \parencite{doj2024} y la norma europea EN 301 549 \parencite{etsi2021}. Para los equipos de desarrollo de software, la accesibilidad no es ya una opción de diseño: es un requisito exigible con consecuencias legales reales.
+
+\subsection{Perspectiva técnica y económica}
+
+Desde la ingeniería de software, la accesibilidad es un atributo de calidad del producto recogido en la norma ISO/IEC 25010, donde figura como subcaracterística de la usabilidad en la edición de 2011 y se reorganiza en la de 2023 (\cite{isoiec25010_2011,isoiec25010_2023}; véase la sección~\ref{sec:iso25010}). Corregir problemas de accesibilidad en etapas tardías del desarrollo es significativamente más costoso que prevenirlos desde el diseño.
+
+El W3C sostiene que incorporar accesibilidad desde el inicio de un proceso de desarrollo o rediseño resulta casi siempre significativamente más sencillo, económico y efectivo que introducir mejoras posteriores sobre un sistema existente, y que estas últimas son casi siempre más costosas en términos de tiempo de personal \parencite{w3cwai2012}. % REVISAR: "W3C-WAI, 2012" no aparece en la lista de referencias del PDF
+Evidencia empírica reciente respalda esta afirmación a nivel de proceso: el estudio de caso de \textcite{roll2025} demuestra que readaptar la accesibilidad en un proceso donde no fue considerada desde el inicio exige modificaciones sustanciales a la organización del desarrollo y a todos los roles involucrados. En el ámbito ágil específicamente, \textcite{bai2017} concluyen, a partir de un estudio de casos múltiples, que los beneficios de integrar pruebas de accesibilidad en el proceso superan los costos asociados, si bien su evidencia proviene de organizaciones de mayor tamaño. Por ello, la integración de la accesibilidad en el proceso Scrum protege tanto la calidad del producto como la sostenibilidad técnica y financiera del proyecto \parencite{ortiz2024}.
+
+\subsection{Perspectiva metodológica}
+
+La literatura científica sobre accesibilidad en contextos ágiles identifica el problema con consistencia, pero carece de propuestas integradoras validadas empíricamente. Los trabajos disponibles proponen prácticas aisladas sin ofrecer un marco que aborde simultáneamente todos los componentes de Scrum con efectividad medida en un proyecto real \parencite{quintal2021,pereira2025}. \textcite{ortiz2024} recopilan varias de estas propuestas y advierten que no existen estudios de caso que permitan determinar cuál resulta más efectiva (véase la sección~\ref{sec:propuestas}). La contribución de esta investigación no reside, por tanto, en proponer la integración, sino en especificarla bajo un protocolo reproducible y someterla a medición. Además, estudios recientes muestran que los asistentes de inteligencia artificial pueden mejorar la accesibilidad del código cuando reciben conocimiento y retroalimentación específicos \parencite{mowar2025,fathallah2025}, pero aún no se han integrado como parte de un proceso ágil, con supervisión humana y medición de costos.
+
+\section{Objetivos de la investigación}
+
+\subsection{Objetivo general}
+
+% CAMBIO 2026-11-29: el equipo de agentes pasa a tres agentes con skills (uno por rol) y se agrega la página web del marco.
+Desarrollar y evaluar un marco metodológico que integre prácticas de accesibilidad digital en el proceso Scrum mediante tres agentes de inteligencia artificial con skills para Claude Code, uno por rol (Product Owner, Developers y Scrum Master), y una página web que presenta el marco, con el fin de mejorar la conformidad con WCAG 2.2 nivel AA \parencite{w3cwai2023} con un costo de adopción menor que el de integrar un especialista en accesibilidad al equipo.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}
+  \item Analizar los procesos actuales de desarrollo de software en equipos que utilizan Scrum, para identificar los puntos donde la accesibilidad puede integrarse dentro de sus ceremonias, roles y artefactos.
+  \item Diseñar el marco metodológico: las reglas mínimas de accesibilidad dentro de los eventos, artefactos y roles de Scrum y la función de cada agente de inteligencia artificial en ellos.
+  % CAMBIO 2026-11-29: la plataforma con tablero y canales se sustituye por tres agentes con skills para Claude Code (uno por rol) y una página web en GitHub Pages.
+  \item Construir la herramienta de apoyo: tres agentes con skills para Claude Code, uno por rol (Product Owner, Developers y Scrum Master), y una página web en GitHub Pages que presenta el marco.
+  % CAMBIO 2026-11-29: "usabilidad de la plataforma" pasa a "usabilidad de la herramienta".
+  \item Validar el marco mediante una implementación piloto, midiendo la conformidad con WCAG 2.2, el proceso de desarrollo del equipo y la usabilidad de la herramienta.
+  \item Estimar la relación costo-beneficio de adoptar el marco frente a integrar un especialista en accesibilidad en el equipo de desarrollo.
+\end{enumerate}
+
+\section{Preguntas de investigación}
+
+\subsection{Pregunta principal}
+
+¿Cómo integrar prácticas de accesibilidad digital en el proceso Scrum, con apoyo de agentes de inteligencia artificial, para mejorar la conformidad con WCAG 2.2 con un costo de adopción viable para los equipos?
+
+\subsection{Preguntas específicas}
+
+\begin{enumerate}
+  \item ¿Qué evidencia existe en la literatura sobre la integración de la accesibilidad en procesos Scrum y sobre el uso de inteligencia artificial para producir software accesible?
+  \item ¿Qué elementos debe incluir un marco metodológico para integrar la accesibilidad en Scrum de manera viable y efectiva?
+  \item ¿Qué impacto tiene la implementación de un marco metodológico de accesibilidad integrado en Scrum sobre la conformidad WCAG 2.2 y el proceso de desarrollo del equipo?
+  \item ¿Cuál es la relación costo-beneficio de adoptar el marco frente a integrar un especialista en accesibilidad en el equipo?
+\end{enumerate}
+
+\section{Alcances y limitaciones}
+
+% CAMBIO 2026-11-29: la plataforma pasa a herramienta de tres agentes con skills y página web; se elimina el rol Líder de accesibilidad y la reducción de cinco a tres agentes.
+La investigación se circunscribe al marco Scrum, tal como lo define la Scrum Guide 2020 \parencite{schwaber2020}, sin extenderse a otras metodologías ágiles. El estándar técnico de referencia es WCAG 2.2 nivel AA, que representa el umbral exigido por las principales regulaciones internacionales vigentes. Quedan fuera del alcance, por decisión de diseño, las soluciones de overlay y cualquier enfoque que pretenda corregir la accesibilidad únicamente mediante parches posteriores al desarrollo. La herramienta se desarrolla como prototipo funcional para el piloto: no se plantea como producto comercial ni sustituye la auditoría experta. Consta de tres agentes con skills para Claude Code, uno por rol (Product Owner, Developers y Scrum Master), y una página web en GitHub Pages con el marco. La comparación con un especialista integrado se realiza por estimación, con base en tarifas de mercado, y no mediante un grupo de comparación real.
+
+La implementación piloto se realizará en al menos dos equipos de desarrollo durante cuatro a seis sprints, con un plan de contingencia escalonado en caso de no concretarse ambos sitios (sección~\ref{sec:poblacion}). Los resultados son indicativos de efectividad en ese contexto y no deben generalizarse a organizaciones de diferente escala o cultura de desarrollo.
+
+% CAMBIO 2026-11-29: se eliminan las pruebas con personas con discapacidad; la evaluación usa herramientas automatizadas y revisión manual experta, y se declara la exclusión como limitación.
+La evaluación combina análisis automatizado y revisión manual experta. Las pruebas con personas con discapacidad quedan fuera del alcance, por lo que los resultados no incluyen su experiencia de uso.
+
+Finalmente, se declara explícitamente que la institucionalización sostenida de la práctica es un fenómeno longitudinal que excede el periodo de la intervención: el estudio puede evidenciar el cambio en los indicadores de proceso y de capacidad, no su permanencia.

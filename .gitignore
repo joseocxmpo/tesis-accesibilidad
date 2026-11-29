@@ -4,3 +4,19 @@ datos_participantes/
 *.aux
 *.log
 *.out
+# Sistema
+.DS_Store
+
+# PDFs con derechos de autor (solo locales)
+fuentes/pdfs/*.pdf
+fuentes/tesis_actual/*.pdf
+
+# LaTeX
+*.toc
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fdb_latexmk
+*.fls
